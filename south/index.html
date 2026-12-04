@@ -181,7 +181,14 @@
       gap: 8px;
     }
 
-    .info-card strong {
+    .info-grid > h2 {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+
+    .info-card strong,
+    .info-card h3 {
+      margin: 0;
       font-size: 16px;
       line-height: 1.45;
     }
@@ -286,8 +293,8 @@
       <p class="hero-fee-note">費用參考 <strong>NT$300–1000</strong>｜依本次內容與時間分層</p>
       <p>見觀結構調理整復所-南區店在台南市南區明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。東區工作室位於新樓街 65 號二樓，採純預約制；週六上午固定在東區，平日與週末其他時段也可先用 LINE 預約確認。</p>
       <div class="actions">
+        <a id="southHeroBookingCta" class="cta button is-forest" href="https://line.me/R/oaMessage/%40483yvmiw/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%8F%B0%E5%8D%97%E5%8D%97%E5%8D%80%E8%BF%91%E6%9C%9F%E5%8F%AF%E4%BB%A5%E9%A0%90%E7%B4%84%E7%9A%84%E6%99%82%E6%AE%B5%E3%80%82">先進官方 LINE</a>
         <a id="southHeroCallCta" class="cta button" href="tel:0973728670">撥打 0973-728-670 確認時段</a>
-        <a id="southHeroBookingCta" class="cta button is-forest" href="https://line.me/ti/p/~@483yvmiw">先進官方 LINE</a>
         <a id="southHeroMapCta" class="cta button is-ghost" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8D%97%E5%8D%80%E6%98%8E%E8%88%88%E8%B7%AF673%E8%99%9F" target="_blank" rel="noreferrer noopener">開啟南區 Google Maps</a>
       </div>
     </header>
@@ -308,10 +315,26 @@
         <p>還沒約好先直接來電，或改用 LINE 留需求後再安排時段。</p>
       </article>
       <article class="info-card">
-        <strong>服務、常見需求與費用</strong>
-        <p>南區和東區的費用相同。運動後緊繃、久坐卡住、肩頸腰背一直硬，都可以先讓我們看看你怎麼卡住，再安排結構調理。</p>
-        <p><a href="../services/tainan-tuina/#compareTitle">看運動按摩、筋膜放鬆與整復推拿怎麼分</a></p>
+        <strong>費用</strong>
+        <p>南區和東區的費用相同，四檔照處理時間分層。</p>
         <p><a href="pricing/">查看服務與費用</a></p>
+      </article>
+    </section>
+
+    <section class="info-grid" aria-labelledby="southServiceTitle">
+      <h2 id="southServiceTitle">南區店主要做什麼、第一次來怎麼整理</h2>
+      <article class="info-card">
+        <h3>這裡主要做什麼</h3>
+        <p>以傳統整復推拿與結構調理為主。不管是久坐、工作累積的肩頸腰背緊繃，轉頭、彎腰卡住，或是運動後想放鬆緊繃的肌肉，都能依你當下的身體狀態一對一整理。</p>
+      </article>
+      <article class="info-card">
+        <h3>第一次來的流程與費用</h3>
+        <p>進門會先聊一下哪裡緊、平常怎麼用身體，再依狀況安排徒手調理與結構調理。費用照當次處理時間分層，初診、回診同一套，不另收評估費：單一部位約 15 分鐘內 NT$300、一般整理 40 分鐘內 NT$500、超過 40 分鐘 NT$800、超過 55 分鐘（約一小時）NT$1000。</p>
+      </article>
+      <article class="info-card">
+        <h3>運動按摩、筋膜放鬆與傳統整復推拿怎麼分</h3>
+        <p>來之前不用自己先選名詞。現場會看你現在是運動後緊繃，還是長期姿勢卡住，直接搭配適合的肌筋膜放鬆與整復推拿手法。</p>
+        <p><a href="../services/tainan-tuina/#compareTitle">看三者怎麼分</a></p>
       </article>
     </section>
 
@@ -322,7 +345,7 @@
       </div>
       <div class="actions">
         <a class="cta button is-ghost" href="../notes/">先看身體觀察筆記</a>
-        <a class="cta button is-forest" href="https://line.me/ti/p/~@483yvmiw">先進官方 LINE</a>
+        <a class="cta button is-forest" href="https://line.me/R/oaMessage/%40483yvmiw/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%8F%B0%E5%8D%97%E5%8D%97%E5%8D%80%E8%BF%91%E6%9C%9F%E5%8F%AF%E4%BB%A5%E9%A0%90%E7%B4%84%E7%9A%84%E6%99%82%E6%AE%B5%E3%80%82">先進官方 LINE</a>
       </div>
     </section>
 
@@ -330,7 +353,7 @@
   </main>
 
   <script src="../observe888-tracking-config.js?v=20260728-meta1"></script>
-  <script src="../observe888-tracking.js?v=20260728-meta1"></script>
+  <script src="../observe888-tracking.js?v=20261205-line1"></script>
   <script>
     const southLocationTracker = window.Observe888Tracker;
 

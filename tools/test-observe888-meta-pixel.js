@@ -80,4 +80,102 @@ assert.equal(queuedEvents.some((args) => args[0] === 'track' && args[1] === 'Con
 assert.equal(queuedEvents.some((args) => args[1] === 'Schedule'), true);
 assert.equal(queuedEvents.some((args) => args[1] === 'FindLocation'), true);
 
-console.log('Meta Pixel tracking test passed.');
+const lineConversion = 'AW-17875250530/QwVXCKOYxIccEOLaystC';
+const phoneConversion = 'AW-17875250530/G5IPCJXLu4ccEOLaystC';
+
+function makeAnchor(href, target = '') {
+  return Object.assign(new EventTarget(), {
+    dataset: {},
+    href,
+    target,
+    getAttribute(name) { return this[name]; }
+  });
+}
+
+function loadPageBindings(page) {
+  const html = fs.readFileSync(path.join(root, page, 'index.html'), 'utf8');
+  window.location = new URL('https://www.observe888.com/' + page + '/');
+  const anchors = new Map();
+  for (const [tag, id] of html.matchAll(/<a\b[^>]*\bid="([^"]+)"[^>]*>/g)) {
+    const href = tag.match(/\bhref="([^"]+)"/)[1];
+    const target = tag.match(/\btarget="([^"]+)"/)?.[1];
+    anchors.set('#' + id, makeAnchor(new URL(href, window.location).href, target));
+  }
+  document.querySelector = (selector) => anchors.get(selector) || null;
+  for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    vm.runInContext(script, context);
+  }
+  return anchors;
+}
+
+async function checkClick(anchor, name, type, eventType, channel, metaEvent, conversion) {
+  const gtagCalls = [];
+  const pixelCalls = [];
+  const bodies = [];
+  window.gtag = (...args) => gtagCalls.push(args);
+  window.fbq = (...args) => pixelCalls.push(args);
+  window.setTimeout = () => {};
+  // Exercise the fetch fallback for Calendar and the beacon transport for the other clicks.
+  context.navigator.sendBeacon = (url, blob) => {
+    if (name === 'click_booking_calendar') return false;
+    bodies.push(blob.text());
+    return true;
+  };
+  context.fetch = async (url, options) => { bodies.push(options.body); };
+
+  const pageHref = window.location.href;
+  const event = new Event('click', { cancelable: true });
+  anchor.dispatchEvent(event);
+  assert.equal(bodies.length, 1, name);
+  const payload = JSON.parse(await bodies[0]);
+  assert.deepEqual(
+    [payload.event_name, payload.cta_type, payload.event_type, payload.contact_channel, payload.href],
+    [name, type, eventType, channel, anchor.href]
+  );
+  const gaEvents = gtagCalls.filter(([method, event]) => method === 'event' && event === name);
+  assert.equal(gaEvents.length, 1, name);
+  assert.equal(gaEvents[0][2].cta_type, type);
+  assert.deepEqual(pixelCalls.map(([method, event]) => [method, event]), [['track', metaEvent]]);
+  const conversions = gtagCalls.filter(([method, event]) => method === 'event' && event === 'conversion');
+  assert.deepEqual(conversions.map(([, , params]) => params.send_to), conversion ? [conversion] : []);
+  assert.equal(event.defaultPrevented, Boolean(conversion));
+  assert.equal(window.location.href, pageHref);
+  if (conversion) {
+    conversions[0][2].event_callback();
+    assert.equal(window.location.href, anchor.href);
+    window.location.href = pageHref;
+  }
+}
+
+async function testBoundClicks() {
+  const south = loadPageBindings('south');
+  const line = south.get('#southHeroBookingCta');
+  const landing = fs.readFileSync(path.join(root, 'south/line/index.html'), 'utf8');
+  assert.equal(line.href, landing.match(/id="metaLineHeroCta"[^>]*href="([^"]+)"/)[1]);
+  await checkClick(line, 'click_booking_south', 'line', 'line_click', 'LINE', 'Lead', lineConversion);
+  await checkClick(south.get('#southHeroCallCta'), 'click_call_south', 'call', 'click', 'PHONE', 'Contact', phoneConversion);
+  await checkClick(south.get('#southHeroMapCta'), 'click_map_south', 'map', 'click', 'MAP', 'FindLocation');
+
+  const calendar = loadPageBindings('booking').get('#bookingCalendarLink');
+  assert.equal(new URL(calendar.href).hostname, 'calendar.app.google');
+  await checkClick(calendar, 'click_booking_calendar', 'calendar_booking', 'click', '', 'Schedule');
+
+  for (const variant of ['east', 'south', 'visit_home']) {
+    const query = variant === 'visit_home' ? '' : '?store=' + variant;
+    window.location = new URL('https://www.observe888.com/visit/' + query);
+    const anchor = makeAnchor(calendar.href);
+    const name = 'click_booking_' + variant;
+    window.Observe888Tracker.bindTrackClick(anchor, { eventName: name, cta_type: 'booking' });
+    anchor.href = line.href;
+    await checkClick(anchor, name, 'line', 'line_click', 'LINE', 'Lead', lineConversion);
+    anchor.href = calendar.href;
+    await checkClick(anchor, name, 'booking', 'click', 'BOOKING', 'Schedule');
+  }
+}
+
+testBoundClicks().then(() => {
+  console.log('Meta Pixel and bound CTA tracking tests passed.');
+}).catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

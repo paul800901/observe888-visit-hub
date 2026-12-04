@@ -640,6 +640,11 @@
         cta_position: '',
         href: element.href || ''
       }, payloadOptions);
+      const classified = classifyCta(element);
+      if (classified && classified.cta_type === 'line') {
+        payloadOptionsForClick.cta_type = 'line';
+        payloadOptionsForClick.href = classified.href;
+      }
       const href = String(element.href || '').trim();
       const target = String(element.target || '').trim().toLowerCase();
       const shouldDelayNavigation = Boolean(
