@@ -1,1131 +1,143 @@
-<section class="observe-locator" aria-labelledby="observeLocatorTitle">
+<section class="observe-locator" aria-labelledby="observeStoreTitle">
   <style>
-    .observe-locator {
-      --locator-bg: linear-gradient(180deg, #fbf6ef 0%, #f4ede4 100%);
-      --locator-surface: rgba(255, 255, 255, 0.9);
-      --locator-surface-strong: #fffdf9;
-      --locator-line: rgba(120, 92, 72, 0.16);
-      --locator-text: #4d3a2d;
-      --locator-muted: #7c6655;
-      --locator-accent: #8a6249;
-      --locator-accent-strong: #6f4d37;
-      --locator-chip: #efe4d7;
-      --locator-shadow: 0 22px 48px rgba(78, 55, 40, 0.12);
-      position: relative;
-      overflow: hidden;
-      width: calc(100% - 40px);
-      max-width: 1220px;
-      margin: 28px auto 56px;
-      padding: 32px;
-      border: 1px solid var(--locator-line);
-      border-radius: 28px;
-      background: var(--locator-bg);
-      color: var(--locator-text);
-      box-shadow: var(--locator-shadow);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    }
-
-    .observe-locator::before,
-    .observe-locator::after {
-      content: "";
-      position: absolute;
-      border-radius: 999px;
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
-    .observe-locator::before {
-      top: -120px;
-      right: -70px;
-      width: 260px;
-      height: 260px;
-      background: radial-gradient(circle, rgba(173, 132, 96, 0.32) 0%, rgba(173, 132, 96, 0) 72%);
-    }
-
-    .observe-locator::after {
-      bottom: -140px;
-      left: -60px;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(214, 192, 170, 0.42) 0%, rgba(214, 192, 170, 0) 74%);
-    }
-
-    .observe-locator * {
-      box-sizing: border-box;
-    }
-
-    .observe-locator a,
-    .observe-locator button,
-    .observe-locator input {
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .observe-locator__shell {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      gap: 24px;
-    }
-
-    .observe-locator__hero {
-      display: grid;
-      grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .observe-locator.is-single-store .observe-locator__toggle-row {
-      display: none;
-    }
-
-    .observe-locator__intro,
-    .observe-locator__assistant,
-    .observe-locator__map,
-    .observe-locator__details {
-      border: 1px solid var(--locator-line);
-      border-radius: 24px;
-      background: var(--locator-surface);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-    }
-
-    .observe-locator__intro {
-      padding: 28px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .observe-locator__eyebrow {
-      display: inline-flex;
-      width: fit-content;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(138, 98, 73, 0.12);
-      color: var(--locator-accent-strong);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .observe-locator__title {
-      margin: 0;
-      font-size: clamp(30px, 3.2vw, 42px);
-      line-height: 1.15;
-      letter-spacing: 0.02em;
-    }
-
-    .observe-locator__lead {
-      margin: 0;
-      color: var(--locator-muted);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    .observe-locator__chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .observe-locator__chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: var(--locator-chip);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 13px;
-      color: var(--locator-accent-strong);
-    }
-
-    .observe-locator__chip::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--locator-accent);
-      box-shadow: 0 0 0 4px rgba(138, 98, 73, 0.12);
-    }
-
-    .observe-locator__assistant {
-      padding: 24px;
-      display: grid;
-      gap: 16px;
-      align-content: start;
-    }
-
-    .observe-locator__assistant h3,
-    .observe-locator__map h3,
-    .observe-locator__details h3 {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.3;
-    }
-
-    .observe-locator__assistant p,
-    .observe-locator__helper,
-    .observe-locator__store-note,
-    .observe-locator__meta,
-    .observe-locator__list,
-    .observe-locator__suggestion-empty {
-      margin: 0;
-      color: var(--locator-muted);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .observe-locator__planner {
-      display: grid;
-      gap: 10px;
-    }
-
-    .observe-locator__label {
-      display: grid;
-      gap: 8px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 13px;
-      color: var(--locator-accent-strong);
-    }
-
-    .observe-locator__input-wrap {
-      position: relative;
-    }
-
-    .observe-locator__input {
-      width: 100%;
-      padding: 14px 16px;
-      border: 1px solid rgba(111, 77, 55, 0.18);
-      border-radius: 16px;
-      background: var(--locator-surface-strong);
-      color: var(--locator-text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 15px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    .observe-locator__input:focus {
-      outline: none;
-      border-color: rgba(138, 98, 73, 0.4);
-      box-shadow: 0 0 0 4px rgba(138, 98, 73, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .observe-locator__suggestions {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      right: 0;
-      z-index: 20;
-      display: none;
-      padding: 8px;
-      border: 1px solid rgba(111, 77, 55, 0.16);
-      border-radius: 18px;
-      background: rgba(255, 251, 246, 0.98);
-      box-shadow: 0 18px 30px rgba(78, 55, 40, 0.16);
-    }
-
-    .observe-locator__suggestions.is-open {
-      display: grid;
-      gap: 6px;
-    }
-
-    .observe-locator__suggestion {
-      width: 100%;
-      border: 0;
-      border-radius: 14px;
-      background: transparent;
-      padding: 12px 14px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--locator-text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      transition: background 0.18s ease, transform 0.18s ease;
-    }
-
-    .observe-locator__suggestion:hover,
-    .observe-locator__suggestion.is-active {
-      background: rgba(138, 98, 73, 0.1);
-      transform: translateY(-1px);
-    }
-
-    .observe-locator__suggestion strong {
-      display: block;
-      font-size: 14px;
-    }
-
-    .observe-locator__suggestion span {
-      display: block;
-      margin-top: 3px;
-      font-size: 12px;
-      color: var(--locator-muted);
-    }
-
-    .observe-locator__actions,
-    .observe-locator__store-actions,
-    .observe-locator__toggle-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .observe-locator__button,
-    .observe-locator__tab {
-      appearance: none;
-      border: 0;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-    }
-
-    .observe-locator__button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0 18px;
-      border-radius: 999px;
-      background: var(--locator-accent);
-      color: #fff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 12px 24px rgba(111, 77, 55, 0.18);
-    }
-
-    .observe-locator__button:hover,
-    .observe-locator__tab:hover {
-      transform: translateY(-1px);
-    }
-
-    .observe-locator__button--ghost {
-      background: rgba(138, 98, 73, 0.08);
-      color: var(--locator-accent-strong);
-      box-shadow: none;
-    }
-
-    .observe-locator__button--line {
-      background: #2c8661;
-    }
-
-    .observe-locator__layout {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .observe-locator__details {
-      padding: 20px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .observe-locator__toggle-row {
-      align-items: center;
-    }
-
-    .observe-locator__tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 0 16px;
-      border-radius: 999px;
-      background: rgba(138, 98, 73, 0.08);
-      color: var(--locator-accent-strong);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .observe-locator__tab.is-active {
-      background: var(--locator-accent-strong);
-      color: #fff;
-      box-shadow: 0 12px 24px rgba(111, 77, 55, 0.18);
-    }
-
-    .observe-locator__store-card {
-      display: grid;
-      gap: 12px;
-      padding: 18px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(111, 77, 55, 0.1);
-    }
-
-    .observe-locator__store-topline {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .observe-locator__badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(138, 98, 73, 0.1);
-      color: var(--locator-accent-strong);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .observe-locator__store-name {
-      margin: 0;
-      font-size: 26px;
-      line-height: 1.2;
-    }
-
-    .observe-locator__address {
-      display: inline-flex;
-      width: fit-content;
-      padding: 8px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(111, 77, 55, 0.1);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 14px;
-      color: var(--locator-text);
-    }
-
-    .observe-locator__list {
-      padding-left: 1.2em;
-      list-style: disc;
-    }
-
-    .observe-locator__list li {
-      list-style: disc;
-    }
-
-    .observe-locator__meta {
-      display: grid;
-      gap: 8px;
-    }
-
-    .observe-locator__meta strong {
-      color: var(--locator-accent-strong);
-      font-weight: 700;
-    }
-
-    .observe-locator__map {
-      padding: 16px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .observe-locator__map-frame {
-      width: 100%;
-      min-height: 420px;
-      border: 0;
-      border-radius: 22px;
-      background: #eadfd2;
-    }
-
-    .observe-locator__map-caption {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .observe-locator__map-caption p {
-      margin: 0;
-      color: var(--locator-muted);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 13px;
-    }
-
-    .observe-locator__hint {
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: rgba(138, 98, 73, 0.08);
-      color: var(--locator-muted);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    @media (max-width: 980px) {
-      .observe-locator {
-        width: calc(100% - 28px);
-        padding: 24px;
-      }
-
-      .observe-locator__hero,
-      .observe-locator__layout {
-        grid-template-columns: 1fr;
-      }
-
-      .observe-locator__map-frame {
-        min-height: 360px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .observe-locator {
-        width: calc(100% - 16px);
-        margin: 20px auto 36px;
-        padding: max(14px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
-        border-radius: 24px;
-        box-shadow: 0 12px 28px rgba(78, 55, 40, 0.1);
-      }
-
-      .observe-locator__shell {
-        gap: 16px;
-      }
-
-      .observe-locator__intro,
-      .observe-locator__assistant,
-      .observe-locator__details,
-      .observe-locator__map {
-        padding: 16px;
-        border-radius: 20px;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-
-      .observe-locator::before,
-      .observe-locator::after {
-        opacity: 0.2;
-      }
-
-      .observe-locator__title {
-        font-size: clamp(24px, 8vw, 30px);
-      }
-
-      .observe-locator__lead {
-        font-size: 15px;
-        line-height: 1.65;
-      }
-
-      .observe-locator__chips,
-      .observe-locator__actions,
-      .observe-locator__store-actions,
-      .observe-locator__toggle-row,
-      .observe-locator__map-caption {
-        display: grid;
-        grid-template-columns: 1fr;
-      }
-
-      .observe-locator__chip {
-        justify-content: center;
-        width: 100%;
-      }
-
-      .observe-locator__store-card {
-        padding: 16px;
-      }
-
-      .observe-locator__store-name {
-        font-size: 22px;
-      }
-
-      .observe-locator__address,
-      .observe-locator__input {
-        width: 100%;
-        font-size: 16px;
-      }
-
-      .observe-locator__helper,
-      .observe-locator__assistant p,
-      .observe-locator__store-note,
-      .observe-locator__meta,
-      .observe-locator__list,
-      .observe-locator__hint,
-      .observe-locator__map-caption p {
-        font-size: 15px;
-        line-height: 1.65;
-      }
-
-      .observe-locator__button,
-      .observe-locator__tab {
-        width: 100%;
-        min-height: 50px;
-        font-size: 16px;
-      }
-
-      .observe-locator__map-frame {
-        min-height: 280px;
-      }
+    .observe-locator { padding: 28px; border: 1px solid var(--border-soft, #d8cbbd); border-radius: 8px; background: #fdfbf7; color: #211915; }
+    .observe-locator * { box-sizing: border-box; }
+    .observe-locator [hidden] { display: none !important; }
+    .observe-locator__inner { max-width: 760px; display: grid; gap: 16px; }
+    .observe-locator__eyebrow { margin: 0; color: #7d3e20; font-weight: 700; font-size: 14px; }
+    .observe-locator h1 { margin: 0; font-size: clamp(28px, 4vw, 38px); line-height: 1.25; }
+    .observe-locator__address { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.6; }
+    .observe-locator__note { margin: 0; max-width: 42em; line-height: 1.8; font-size: 16px; }
+    .observe-locator__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .observe-locator__action, .observe-locator__route { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border: 1px solid #7d3e20; border-radius: 999px; background: transparent; color: #653018; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+    .observe-locator__action--line { border-color: #176b52; background: #176b52; color: #fff; }
+    .observe-locator a:focus-visible, .observe-locator button:focus-visible, .observe-locator input:focus-visible, .observe-locator summary:focus-visible { outline: 3px solid #7d3e20; outline-offset: 3px; }
+    .observe-locator__planner { border-top: 1px solid #d9cec1; padding-top: 16px; }
+    .observe-locator__planner summary { min-height: 44px; display: flex; align-items: center; gap: 8px; color: #653018; font-weight: 700; cursor: pointer; }
+    .observe-locator__planner summary::before { content: "+"; font-size: 22px; line-height: 1; }
+    .observe-locator__planner[open] summary::before { content: "−"; }
+    .observe-locator__planner-content { display: grid; gap: 10px; padding-top: 8px; }
+    .observe-locator__planner-content label { font-weight: 700; }
+    .observe-locator__planner-content input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #8d7d70; border-radius: 8px; background: #fff; color: #211915; font: inherit; }
+    .observe-locator__planner-content p, .observe-locator__hint { margin: 0; font-size: 14px; line-height: 1.7; }
+    .observe-locator__route { width: fit-content; }
+    .observe-locator__other { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; color: #653018; font-weight: 700; }
+    @media (max-width: 600px) {
+      .observe-locator { padding: 20px 16px; }
+      .observe-locator__actions { display: grid; grid-template-columns: 1fr; }
+      .observe-locator__action, .observe-locator__route { width: 100%; }
     }
   </style>
 
-  <div class="observe-locator__shell" data-observe-locator>
-    <div class="observe-locator__hero">
-      <aside class="observe-locator__assistant" aria-labelledby="observePlannerTitle">
-        <h3 id="observePlannerTitle">來店導航助手</h3>
-        <p>先輸入你的出發地址，系統會先提供接近的台南地址建議；真正開啟路線時會直接用 Google Maps 導航到你選的分店。</p>
-
-        <div class="observe-locator__planner">
-          <label class="observe-locator__label" for="observeLocatorOrigin">
-            你的出發地址
-            <div class="observe-locator__input-wrap">
-              <input
-                id="observeLocatorOrigin"
-                class="observe-locator__input"
-                type="text"
-                inputmode="search"
-                autocomplete="street-address"
-                placeholder="例如：台南火車站、永康區中華路 100 號"
-                aria-describedby="observeLocatorHelper"
-              >
-              <div class="observe-locator__suggestions" id="observeLocatorSuggestions" role="listbox" aria-label="地址建議"></div>
-            </div>
-          </label>
-          <p id="observeLocatorHelper" class="observe-locator__helper">地址建議只是輔助你快速輸入；實際路線會直接開啟 Google Maps。若沒有出現完整門牌，保留你的輸入內容一樣可以開導航。</p>
-        </div>
-
-        <div class="observe-locator__actions">
-          <button class="observe-locator__button" type="button" data-locator-action="route-selected">Google Maps 導航到目前分店</button>
-          <button class="observe-locator__button observe-locator__button--ghost" type="button" data-locator-action="route-current-location">用現在位置開導航</button>
-        </div>
-
-        <div class="observe-locator__hint" id="observeLocatorStatus" aria-live="polite">先選擇要前往的分店，再輸入出發地即可規劃路線。</div>
-      </aside>
-
-      <div class="observe-locator__intro">
-        <span id="observeLocatorEyebrow" class="observe-locator__eyebrow">Visit Planner</span>
-        <h2 id="observeLocatorTitle" class="observe-locator__title">雙店導航與到店規劃，一頁完成。</h2>
-        <p id="observeLocatorLead" class="observe-locator__lead">想前往南區店或東區工作室（純預約），可以先在這裡查看聯絡方式與到店資訊。兩個地點都可開啟 Google Maps；東區工作室位於新樓街 65 號二樓，採純預約制、沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。</p>
-        <div class="observe-locator__chips">
-          <span id="observeLocatorChip1" class="observe-locator__chip">雙店嵌入地圖</span>
-          <span id="observeLocatorChip2" class="observe-locator__chip">一鍵開啟導航</span>
-          <span id="observeLocatorChip3" class="observe-locator__chip">地址建議輸入</span>
-        </div>
+  <div class="observe-locator__inner" data-observe-locator>
+    <p class="observe-locator__eyebrow">到店導航</p>
+    <h1 id="observeStoreTitle">請先選擇到店地點</h1>
+    <p class="observe-locator__address" id="observeLocatorAddress"></p>
+    <p class="observe-locator__note" id="observeLocatorNote"></p>
+    <div class="observe-locator__actions" id="observeLocatorActions" hidden>
+      <a class="observe-locator__action observe-locator__action--line" id="observeLocatorLineCta" href="#" data-observe-auto-track="0">開啟官方 LINE</a>
+      <a class="observe-locator__action" id="observeLocatorPrimaryMap" href="#" target="_blank" rel="noopener noreferrer" data-observe-auto-track="0">開啟 Google 地圖</a>
+      <a class="observe-locator__action" id="observeLocatorPhone" href="tel:0973728670" data-observe-auto-track="0">電話詢問</a>
+    </div>
+    <details class="observe-locator__planner" id="observeLocatorPlanner" hidden>
+      <summary>指定出發地（選填）</summary>
+      <div class="observe-locator__planner-content">
+        <label for="observeLocatorOrigin">出發地址或地點</label>
+        <input id="observeLocatorOrigin" type="text" autocomplete="off" placeholder="輸入出發地址或地點" aria-describedby="observeLocatorHelper">
+        <p id="observeLocatorHelper">按下「開啟路線」後，出發地會交給 Google Maps。也可以不填，在 Google Maps 選擇出發地。</p>
+        <button class="observe-locator__route" type="button" data-locator-action="route-selected">開啟路線</button>
       </div>
-    </div>
-
-    <div class="observe-locator__layout">
-      <section class="observe-locator__details" aria-labelledby="observeStoreTitle">
-        <div class="observe-locator__toggle-row" role="tablist" aria-label="分店切換">
-          <button class="observe-locator__tab is-active" type="button" role="tab" aria-selected="true" data-locator-tab="south">南區店</button>
-          <button class="observe-locator__tab" type="button" role="tab" aria-selected="false" data-locator-tab="east">東區工作室（純預約）</button>
-        </div>
-
-        <article class="observe-locator__store-card">
-          <div class="observe-locator__store-topline">
-          <span class="observe-locator__badge" id="observeLocatorBadge">到店入口 / 建議先聯絡</span>
-          </div>
-
-          <h3 id="observeStoreTitle" class="observe-locator__store-name">見觀結構調理整復所-南區店</h3>
-          <div class="observe-locator__address" id="observeLocatorAddress">702 台南市南區明興路 673 號</div>
-          <p class="observe-locator__store-note" id="observeLocatorNote">南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。</p>
-
-          <div class="observe-locator__meta" id="observeLocatorMeta"></div>
-
-          <ul class="observe-locator__list" id="observeLocatorParking"></ul>
-
-          <div class="observe-locator__store-actions">
-            <a class="observe-locator__button" id="observeLocatorPrimaryMap" href="#" target="_blank" rel="noreferrer noopener">已確認時段，再開 Google Maps</a>
-            <a class="observe-locator__button observe-locator__button--ghost" id="observeLocatorDirections" href="#" target="_blank" rel="noreferrer noopener">規劃路線</a>
-            <a class="observe-locator__button observe-locator__button--line" id="observeLocatorLineCta" href="https://line.me/ti/p/~@483yvmiw">先進官方 LINE</a>
-          </div>
-        </article>
-      </section>
-
-      <section class="observe-locator__map" aria-labelledby="observeMapTitle">
-        <div class="observe-locator__map-caption">
-          <div>
-            <h3 id="observeMapTitle">分店地圖</h3>
-            <p id="observeLocatorMapNote">可直接放大查看門口、轉彎點與周邊位置。</p>
-          </div>
-          <a class="observe-locator__button observe-locator__button--ghost" id="observeLocatorExternalMap" href="#" target="_blank" rel="noreferrer noopener">在 Google Maps 開啟</a>
-        </div>
-        <iframe class="observe-locator__map-frame" id="observeLocatorFrame" loading="lazy" src="about:blank" title="分店地圖"></iframe>
-      </section>
-    </div>
+    </details>
+    <p class="observe-locator__hint" id="observeLocatorHint" hidden>也可以在 Google 地圖選出發地。</p>
+    <a class="observe-locator__other" id="observeLocatorOther" href="/visit/" data-observe-auto-track="0">選擇其他店點</a>
   </div>
 
   <script>
     (() => {
       const host = document.currentScript.closest('.observe-locator');
-      const root = host?.querySelector('[data-observe-locator]');
-      if (!root) {
-        return;
-      }
+      const root = host && host.querySelector('[data-observe-locator]');
+      if (!root) return;
 
       const stores = {
         south: {
           id: 'south',
-          shortName: '南區店',
           name: '見觀結構調理整復所-南區店',
-          badge: '到店入口 / 建議先聯絡',
-          address: '702 台南市南區明興路 673 號',
+          address: '台南市南區明興路 673 號一樓',
           addressQuery: '台南市南區明興路673號',
-          lineHref: 'https://line.me/ti/p/~@483yvmiw',
-          phoneLabel: '0973-728-670',
-          phoneHref: 'tel:0973728670',
-          hours: '南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。',
-          note: '南區店在明興路 673 號一樓店面，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。',
-          mapEmbed: 'https://www.google.com/maps?q=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8D%97%E5%8D%80%E6%98%8E%E8%88%88%E8%B7%AF673%E8%99%9F&hl=zh-TW&z=17&output=embed',
-          mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8D%97%E5%8D%80%E6%98%8E%E8%88%88%E8%B7%AF673%E8%99%9F',
-          directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8D%97%E5%8D%80%E6%98%8E%E8%88%88%E8%B7%AF673%E8%99%9F&travelmode=driving',
-          parking: [
-            '喜樹路停車場，步行約 7 分鐘。',
-            '門口周邊可臨停，建議依現場路況與鄰里動線停放。',
-            '從喜樂路轉入明興路後可直接對照地圖辨識門牌。'
-          ],
-          mapNote: '南區店先確認路口和門牌位置，再切換導航即可。'
+          note: '人在店內時可現場安排，出發前可先用 LINE 或電話問時間。',
+          lineHref: 'https://line.me/R/oaMessage/%40483yvmiw/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%8F%B0%E5%8D%97%E5%8D%97%E5%8D%80%E8%BF%91%E6%9C%9F%E5%8F%AF%E4%BB%A5%E9%A0%90%E7%B4%84%E7%9A%84%E6%99%82%E6%AE%B5%E3%80%82',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8D%97%E5%8D%80%E6%98%8E%E8%88%88%E8%B7%AF673%E8%99%9F'
         },
         east: {
           id: 'east',
-          shortName: '東區工作室（純預約）',
           name: '見觀結構-東區工作室',
           placeId: 'ChIJ8wyQnwl3bjQRso6Wcs4NP1g',
-          badge: '二樓工作室 / 純預約',
-          address: '台南市東區新樓街65號',
+          address: '台南市東區新樓街 65 號二樓',
           addressQuery: '台南市東區新樓街65號',
+          note: '採純預約制，請先用 LINE 約好時間再前往。沒有現場櫃檯，未預約無法入內；到場後由我引導上樓。',
           lineHref: 'https://line.me/R/oaMessage/%40483yvmiw/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%8F%B0%E5%8D%97%E6%9D%B1%E5%8D%80%E5%B7%A5%E4%BD%9C%E5%AE%A4%E8%BF%91%E6%9C%9F%E5%8F%AF%E4%BB%A5%E9%A0%90%E7%B4%84%E7%9A%84%E6%99%82%E6%AE%B5%E3%80%82',
-          phoneLabel: '0973-728-670',
-          phoneHref: 'tel:0973728670',
-          hours: '請先用 LINE 約好時間再前往。',
-          note: '東區工作室位於台南市東區新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。東區沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。',
-          mapEmbed: 'https://www.google.com/maps?q=%E5%8F%B0%E5%8D%97%E5%B8%82%E6%9D%B1%E5%8D%80%E6%96%B0%E6%A8%93%E8%A1%9765%E8%99%9F&hl=zh-TW&z=17&output=embed',
-          mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%A6%8B%E8%A7%80%E7%B5%90%E6%A7%8B-%E6%9D%B1%E5%8D%80%E5%B7%A5%E4%BD%9C%E5%AE%A4&query_place_id=ChIJ8wyQnwl3bjQRso6Wcs4NP1g',
-          directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=%E8%A6%8B%E8%A7%80%E7%B5%90%E6%A7%8B-%E6%9D%B1%E5%8D%80%E5%B7%A5%E4%BD%9C%E5%AE%A4&destination_place_id=ChIJ8wyQnwl3bjQRso6Wcs4NP1g&travelmode=driving',
-          parking: [
-            '東區工作室（純預約）地址為台南市東區新樓街65號，二樓工作室。',
-            '請先留下希望安排的日期、時段與主要身體狀況；可用 LINE 或電話確認。',
-            '確認完成後再出發，避免臨時到場無法接待。'
-          ],
-          mapNote: '東區可開啟 Google Maps；但仍是二樓純預約工作室，請先用 LINE 或電話確認時段再出發。'
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E8%A6%8B%E8%A7%80%E7%B5%90%E6%A7%8B-%E6%9D%B1%E5%8D%80%E5%B7%A5%E4%BD%9C%E5%AE%A4&query_place_id=ChIJ8wyQnwl3bjQRso6Wcs4NP1g'
         }
       };
+      const store = stores[document.body.dataset.entryVariant];
+      const otherLink = root.querySelector('#observeLocatorOther');
+      const otherUrl = new URL(window.location.href);
+      otherUrl.searchParams.delete('store');
+      otherUrl.searchParams.delete('location');
+      otherUrl.hash = '';
+      otherLink.href = otherUrl.pathname + otherUrl.search;
+      if (!store) return;
 
-      const tabButtons = Array.from(root.querySelectorAll('[data-locator-tab]'));
-      const introEyebrow = root.querySelector('#observeLocatorEyebrow');
-      const introTitle = root.querySelector('#observeLocatorTitle');
-      const introLead = root.querySelector('#observeLocatorLead');
-      const introChip1 = root.querySelector('#observeLocatorChip1');
-      const introChip2 = root.querySelector('#observeLocatorChip2');
-      const introChip3 = root.querySelector('#observeLocatorChip3');
-      const originInput = root.querySelector('#observeLocatorOrigin');
-      const suggestionBox = root.querySelector('#observeLocatorSuggestions');
-      const status = root.querySelector('#observeLocatorStatus');
-      const mapFrame = root.querySelector('#observeLocatorFrame');
-      const badge = root.querySelector('#observeLocatorBadge');
-      const title = root.querySelector('#observeStoreTitle');
-      const address = root.querySelector('#observeLocatorAddress');
-      const note = root.querySelector('#observeLocatorNote');
-      const meta = root.querySelector('#observeLocatorMeta');
-      const parking = root.querySelector('#observeLocatorParking');
-      const mapNote = root.querySelector('#observeLocatorMapNote');
-      const primaryMap = root.querySelector('#observeLocatorPrimaryMap');
-      const externalMap = root.querySelector('#observeLocatorExternalMap');
-      const directionsLink = root.querySelector('#observeLocatorDirections');
       const lineLink = root.querySelector('#observeLocatorLineCta');
-      const routeSelectedButton = root.querySelector('[data-locator-action="route-selected"]');
-      const routeCurrentButton = root.querySelector('[data-locator-action="route-current-location"]');
+      const mapLink = root.querySelector('#observeLocatorPrimaryMap');
+      const phoneLink = root.querySelector('#observeLocatorPhone');
+      const originInput = root.querySelector('#observeLocatorOrigin');
+      const routeButton = root.querySelector('[data-locator-action="route-selected"]');
+      root.querySelector('#observeStoreTitle').textContent = store.id === 'east' ? '東區工作室' : '南區店';
+      root.querySelector('#observeLocatorAddress').textContent = store.address;
+      root.querySelector('#observeLocatorNote').textContent = store.note;
+      root.querySelector('#observeLocatorActions').hidden = false;
+      root.querySelector('#observeLocatorPlanner').hidden = false;
+      root.querySelector('#observeLocatorHint').hidden = false;
+      lineLink.href = store.lineHref;
+      lineLink.textContent = store.id === 'east' ? '用 LINE 問東區時段' : '用 LINE 問南區時段';
+      mapLink.href = store.mapUrl;
+      mapLink.textContent = store.id === 'east' ? '開啟東區 Google 地圖' : '開啟南區 Google 地圖';
 
-      const storeAliases = {
-        south: 'south',
-        southstore: 'south',
-        southstudio: 'south',
-        east: 'east',
-        eaststudio: 'east',
-        eastshop: 'east',
-        studio: 'east'
-      };
-
-      function resolveEntryStoreKey() {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const rawValue = String(params.get('store') || params.get('location') || '').trim().toLowerCase();
-          return storeAliases[rawValue] || null;
-        } catch {
-          return null;
-        }
-      }
-
-      function resolveInitialStore() {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const rawValue = String(params.get('store') || params.get('location') || '').trim().toLowerCase();
-          const resolvedKey = storeAliases[rawValue];
-          return stores[resolvedKey] || stores.south;
-        } catch {
-          return stores.south;
-        }
-      }
-
-      const entryStoreKey = resolveEntryStoreKey();
-      const isSingleStoreMode = Boolean(entryStoreKey);
-
-      if (isSingleStoreMode) {
-        host.classList.add('is-single-store');
-      }
-
-      let activeStore = resolveInitialStore();
-      let suggestions = [];
-      let highlightedIndex = -1;
-      let debounceTimer = null;
-      let requestSerial = 0;
-      let currentSelection = null;
-
-      const htmlEscape = (value) => String(value || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-
-      function setStatus(message) {
-        status.textContent = message;
-      }
-
-      function applySingleStoreIntro(store) {
-        if (!isSingleStoreMode) {
-          return;
-        }
-
-        if (store.id === 'south') {
-          introEyebrow.textContent = '南區店導航入口';
-          introTitle.textContent = '南區店怎麼到';
-          introLead.textContent = '南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間；這裡可以看路口、門牌與 Google Maps。';
-          introChip1.textContent = '出發前建議先問時間';
-          introChip2.textContent = '先看路口與門牌';
-          introChip3.textContent = '明興路 673 號';
-        } else {
-          introEyebrow.textContent = '東區工作室（純預約）入口';
-          introTitle.textContent = '東區二樓工作室（純預約），地址在新樓街65號，先確認時段再前往。';
-          introLead.textContent = '東區工作室位於台南市東區新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。東區沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。';
-          introChip1.textContent = '二樓工作室';
-          introChip2.textContent = '先 LINE 或電話確認';
-          introChip3.textContent = '新樓街65號';
-        }
-      }
-
-      function openDirections(originValue, destinationStore) {
-        if (!destinationStore.addressQuery) {
-          window.open(destinationStore.directionsUrl, '_blank', 'noopener');
-          return;
-        }
-
-        const origin = String(originValue || '').trim();
-        const params = new URLSearchParams({
-          api: '1',
-          destination: destinationStore.addressQuery,
-          travelmode: 'driving'
-        });
-
-        if (destinationStore.placeId) {
-          params.set('destination_place_id', destinationStore.placeId);
-        }
-
-        if (origin) {
-          params.set('origin', origin);
-        }
-
-        window.open(`https://www.google.com/maps/dir/?${params.toString()}`, '_blank', 'noopener');
-      }
-
-      function trackStoreEvent(eventName, extra) {
-        const tracker = window.Observe888Tracker;
-        if (!tracker || typeof tracker.track !== 'function') {
-          return;
-        }
-
-        tracker.track(eventName, Object.assign({
-          event_category: 'cta_click',
-          store: activeStore.id,
-          page_role: 'locator_widget'
-        }, extra || {}));
-      }
-
-      function renderStore(store) {
-        activeStore = store;
-        badge.textContent = store.badge;
-        title.textContent = store.name;
-        address.textContent = store.address;
-        note.textContent = store.note;
-        const hasPublicMap = Boolean(store.mapEmbed);
-        mapFrame.hidden = !hasPublicMap;
-        mapFrame.src = hasPublicMap ? store.mapEmbed : 'about:blank';
-        mapFrame.title = hasPublicMap ? `${store.shortName} 地圖` : `${store.shortName} 到店資訊需先確認`;
-        mapNote.textContent = store.mapNote;
-        primaryMap.href = store.mapUrl;
-        externalMap.href = store.mapUrl;
-        directionsLink.href = store.directionsUrl;
-        lineLink.href = store.lineHref;
-        lineLink.textContent = store.id === 'east' ? '用 LINE 問東區時段' : '先進官方 LINE';
-        const arrivalPrefix = store.id === 'east' ? '已確認時段，再' : '';
-        primaryMap.textContent = hasPublicMap ? `${arrivalPrefix}看${store.shortName}位置` : 'LINE 確認東區資訊';
-        externalMap.textContent = hasPublicMap ? `${arrivalPrefix}開 Google Maps` : '先進官方 LINE';
-        directionsLink.textContent = hasPublicMap ? `${arrivalPrefix}規劃到${store.shortName}` : '先用 LINE 確認';
-        routeSelectedButton.hidden = !hasPublicMap;
-        routeCurrentButton.hidden = !hasPublicMap;
-        routeSelectedButton.textContent = `${arrivalPrefix}導航到${store.shortName}`;
-        meta.innerHTML = hasPublicMap
-          ? `
-            <div><strong>營業 / 服務方式：</strong>${htmlEscape(store.hours)}</div>
-            <div><strong>聯絡電話：</strong><a href="${htmlEscape(store.phoneHref)}" data-observe-phone-link="1" style="color: inherit;">${htmlEscape(store.phoneLabel)}</a></div>
-          `
-          : `
-            <div><strong>服務方式：</strong>${htmlEscape(store.hours)}</div>
-            <div><strong>聯絡方式：</strong><a href="${htmlEscape(store.phoneHref)}" data-observe-phone-link="1" style="color: inherit;">${htmlEscape(store.phoneLabel)}</a></div>
-          `;
-        parking.innerHTML = store.parking.map((item) => `<li>${htmlEscape(item)}</li>`).join('');
-
-        const phoneLink = meta.querySelector('[data-observe-phone-link]');
-        if (phoneLink) {
-          phoneLink.addEventListener('click', () => {
-            const isLineLink = /line|liff/i.test(phoneLink.href || '');
-            trackStoreEvent(`${isLineLink ? 'click_line' : 'click_call'}_${activeStore.id}`, {
-              cta_type: isLineLink ? 'line' : 'call',
-              href: phoneLink.href || ''
-            });
+      phoneLink.textContent = store.id === 'east' ? '電話詢問到店方式' : '電話詢問南區時段';
+      const tracker = window.Observe888Tracker;
+      const context = { store: store.id, page_role: 'locator_widget' };
+      if (tracker && typeof tracker.bindTrackClick === 'function') {
+        for (const [link, type] of [[lineLink, 'line'], [mapLink, 'map'], [phoneLink, 'call']]) {
+          tracker.bindTrackClick(link, {
+            ...context, eventName: 'click_' + type + '_' + store.id,
+            cta_type: type, cta_position: 'locator_actions'
           });
         }
+      }
 
-        tabButtons.forEach((button) => {
-          const isActive = button.dataset.locatorTab === store.id;
-          button.classList.toggle('is-active', isActive);
-          button.setAttribute('aria-selected', String(isActive));
-        });
-
-        if (isSingleStoreMode) {
-          applySingleStoreIntro(store);
-          setStatus(hasPublicMap ? `已為你選好 ${store.shortName}。輸入出發地即可直接規劃路線。` : `已為你選好 ${store.shortName}。請先用 LINE 確認時段與到店資訊。`);
-        } else {
-          setStatus(hasPublicMap ? `目前前往 ${store.shortName}。你可以直接規劃路線，也可以先輸入自己的出發地址。` : `目前選擇 ${store.shortName}。請先用 LINE 確認時段與到店方式。`);
+      routeButton.addEventListener('click', () => {
+        const params = new URLSearchParams({ api: '1', destination: store.addressQuery, travelmode: 'driving' });
+        if (store.placeId) params.set('destination_place_id', store.placeId);
+        const base = 'https://www.google.com/maps/dir/?';
+        // Only the destination is included in the analytics event.
+        const destinationUrl = base + params.toString();
+        const origin = originInput.value.trim();
+        if (origin) params.set('origin', origin);
+        window.open(base + params.toString(), '_blank', 'noopener,noreferrer');
+        if (tracker && typeof tracker.track === 'function') {
+          tracker.track('click_map_' + store.id, {
+            ...context, event_category: 'cta_click', cta_type: 'directions',
+            cta_position: 'route_planner', href: destinationUrl
+          });
         }
-      }
-
-      function closeSuggestions() {
-        suggestions = [];
-        highlightedIndex = -1;
-        suggestionBox.classList.remove('is-open');
-        suggestionBox.innerHTML = '';
-      }
-
-      function chooseSuggestion(index) {
-        const item = suggestions[index];
-        if (!item) {
-          return;
-        }
-        currentSelection = item;
-        originInput.value = item.label;
-        closeSuggestions();
-        setStatus(`已選擇出發地：${item.label}`);
-      }
-
-      function renderSuggestions(items, query) {
-        suggestions = items;
-        highlightedIndex = -1;
-
-        if (!items.length) {
-          suggestionBox.innerHTML = `
-            <div class="observe-locator__suggestion-empty">找不到接近的地址建議。你仍可直接用「${htmlEscape(query)}」規劃導航。</div>
-          `;
-          suggestionBox.classList.add('is-open');
-          return;
-        }
-
-        suggestionBox.innerHTML = items.map((item, index) => `
-          <button class="observe-locator__suggestion" type="button" role="option" data-suggestion-index="${index}">
-            <strong>${htmlEscape(item.title)}</strong>
-            <span>${htmlEscape(item.subtitle)}</span>
-          </button>
-        `).join('');
-        suggestionBox.classList.add('is-open');
-      }
-
-      async function fetchSuggestions(query) {
-        const currentRequest = ++requestSerial;
-        try {
-          const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=tw&accept-language=zh-TW&q=${encodeURIComponent(query)}`;
-          const response = await fetch(url);
-          if (!response.ok) {
-            throw new Error(`地址建議服務回應 ${response.status}`);
-          }
-
-          const payload = await response.json();
-          if (currentRequest !== requestSerial) {
-            return;
-          }
-
-          const normalized = Array.isArray(payload)
-            ? payload
-              .filter((item) => /台南|臺南|tainan/i.test(item.display_name || ''))
-              .slice(0, 5)
-              .map((item) => ({
-                label: item.display_name,
-                title: item.name || item.display_name.split(',')[0],
-                subtitle: item.display_name,
-                lat: item.lat,
-                lon: item.lon
-              }))
-            : [];
-
-          renderSuggestions(normalized, query);
-          if (normalized.length) {
-            setStatus('已載入地址建議，可直接點選其中一筆。');
-          } else {
-            setStatus('目前沒有抓到接近的台南地址，仍可直接用手動輸入規劃路線。');
-          }
-        } catch (error) {
-          if (currentRequest !== requestSerial) {
-            return;
-          }
-          renderSuggestions([], query);
-          setStatus(`地址建議暫時無法使用，但你仍可直接輸入地址導航。`);
-        }
-      }
-
-      tabButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-          const nextStore = stores[button.dataset.locatorTab];
-          if (nextStore) {
-            renderStore(nextStore);
-          }
-        });
       });
-
-      originInput.addEventListener('input', () => {
-        const query = originInput.value.trim();
-        currentSelection = null;
-
-        if (debounceTimer) {
-          clearTimeout(debounceTimer);
-        }
-
-        if (query.length < 3) {
-          closeSuggestions();
-          setStatus('輸入至少 3 個字，再幫你找接近的台南地址。');
-          return;
-        }
-
-        debounceTimer = setTimeout(() => {
-          fetchSuggestions(query);
-        }, 260);
-      });
-
       originInput.addEventListener('keydown', (event) => {
-        const items = Array.from(suggestionBox.querySelectorAll('[data-suggestion-index]'));
-        if (!items.length) {
-          if (event.key === 'Enter') {
-            event.preventDefault();
-            openDirections(originInput.value, activeStore);
-          }
-          return;
-        }
-
-        if (event.key === 'ArrowDown') {
+        if (event.key === 'Enter') {
           event.preventDefault();
-          highlightedIndex = (highlightedIndex + 1) % items.length;
-        } else if (event.key === 'ArrowUp') {
-          event.preventDefault();
-          highlightedIndex = highlightedIndex <= 0 ? items.length - 1 : highlightedIndex - 1;
-        } else if (event.key === 'Enter') {
-          event.preventDefault();
-          if (highlightedIndex >= 0) {
-            chooseSuggestion(highlightedIndex);
-          } else {
-            openDirections(originInput.value, activeStore);
-          }
-          return;
-        } else if (event.key === 'Escape') {
-          closeSuggestions();
-          return;
-        } else {
-          return;
-        }
-
-        items.forEach((item, index) => {
-          const active = index === highlightedIndex;
-          item.classList.toggle('is-active', active);
-          item.setAttribute('aria-selected', String(active));
-        });
-      });
-
-      suggestionBox.addEventListener('mousedown', (event) => {
-        const button = event.target.closest('[data-suggestion-index]');
-        if (!button) {
-          return;
-        }
-        event.preventDefault();
-        chooseSuggestion(Number(button.dataset.suggestionIndex));
-      });
-
-      document.addEventListener('click', (event) => {
-        if (!root.contains(event.target)) {
-          closeSuggestions();
+          routeButton.click();
         }
       });
-
-      routeSelectedButton.addEventListener('click', () => {
-        trackStoreEvent(`click_map_${activeStore.id}`, {
-          cta_type: 'directions_from_origin',
-          href: activeStore.directionsUrl
-        });
-        const origin = currentSelection?.label || originInput.value;
-        openDirections(origin, activeStore);
-      });
-
-      routeCurrentButton.addEventListener('click', () => {
-        trackStoreEvent(`click_map_${activeStore.id}`, {
-          cta_type: 'directions_current_location',
-          href: activeStore.directionsUrl
-        });
-        if (!navigator.geolocation) {
-          openDirections('', activeStore);
-          setStatus('目前裝置不支援定位，已直接開啟目的地導航。');
-          return;
-        }
-
-        setStatus('正在取得你的位置，稍候會自動開啟導航。');
-        navigator.geolocation.getCurrentPosition(
-          ({ coords }) => {
-            openDirections(`${coords.latitude},${coords.longitude}`, activeStore);
-            setStatus('已用你目前的位置開啟導航。');
-          },
-          () => {
-            openDirections('', activeStore);
-            setStatus('定位權限未開啟，已直接開啟目的地導航。');
-          },
-          { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
-        );
-      });
-
-      primaryMap.addEventListener('click', () => {
-        trackStoreEvent(`click_map_${activeStore.id}`, {
-          cta_type: 'map',
-          href: primaryMap.href || ''
-        });
-      });
-
-      externalMap.addEventListener('click', () => {
-        trackStoreEvent(`click_map_${activeStore.id}`, {
-          cta_type: 'map_external',
-          href: externalMap.href || ''
-        });
-      });
-
-      directionsLink.addEventListener('click', () => {
-        trackStoreEvent(`click_map_${activeStore.id}`, {
-          cta_type: 'directions',
-          href: directionsLink.href || ''
-        });
-      });
-
-      lineLink.addEventListener('click', () => {
-        trackStoreEvent(`click_line_${activeStore.id}`, {
-          cta_type: 'line',
-          href: lineLink.href || ''
-        });
-      });
-
-      renderStore(activeStore);
     })();
   </script>
 </section>

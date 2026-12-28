@@ -12,6 +12,7 @@ const trackerConfig = fs.readFileSync(path.join(root, 'observe888-tracking-confi
 const trackerSource = fs.readFileSync(path.join(root, 'observe888-tracking.js'), 'utf8');
 
 const eastLineUrl = 'https://line.me/R/oaMessage/%40483yvmiw/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%8F%B0%E5%8D%97%E6%9D%B1%E5%8D%80%E5%B7%A5%E4%BD%9C%E5%AE%A4%E8%BF%91%E6%9C%9F%E5%8F%AF%E4%BB%A5%E9%A0%90%E7%B4%84%E7%9A%84%E6%99%82%E6%AE%B5%E3%80%82';
+const southLineUrl = 'https://line.me/R/oaMessage/%40483yvmiw/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%8F%B0%E5%8D%97%E5%8D%97%E5%8D%80%E8%BF%91%E6%9C%9F%E5%8F%AF%E4%BB%A5%E9%A0%90%E7%B4%84%E7%9A%84%E6%99%82%E6%AE%B5%E3%80%82';
 const officialLineUrl = 'https://line.me/ti/p/~@483yvmiw';
 
 function parseEastAnchors(source, pageUrl) {
@@ -140,7 +141,10 @@ for (const callback of readyCallbacks) callback();
 
 const lineAnchors = anchors.filter((anchor) => new URL(anchor.href).hostname === 'line.me');
 const phoneAnchor = anchors.find((anchor) => anchor.href.startsWith('tel:'));
-const navigationAnchor = anchors.find((anchor) => new URL(anchor.href).pathname === '/visit/');
+const navigationAnchor = anchors.find((anchor) => {
+  const url = new URL(anchor.href);
+  return url.pathname === '/visit/' && url.searchParams.get('store') === 'east';
+});
 assert.equal(lineAnchors.length, 3, 'East page should expose three LINE CTAs');
 assert.ok(phoneAnchor, 'East page should retain phone fallback');
 assert.ok(navigationAnchor, 'East page should retain visit navigation');
@@ -180,16 +184,128 @@ async function readPayloads() {
 
   const helperMatch = visit.match(/function buildStoreLineUrl\(storeKey\) \{[\s\S]*?\n    \}/);
   assert.ok(helperMatch, 'visit store LINE helper should exist');
-  const buildStoreLineUrl = vm.runInNewContext(`(${helperMatch[0]})`, { eastLineUrl, officialLineUrl });
+  const buildStoreLineUrl = vm.runInNewContext(`(${helperMatch[0]})`, { eastLineUrl, southLineUrl, officialLineUrl });
   assert.equal(buildStoreLineUrl('east'), eastLineUrl);
-  assert.equal(buildStoreLineUrl('south'), officialLineUrl);
+  assert.equal(buildStoreLineUrl('south'), southLineUrl);
   assert.equal(buildStoreLineUrl('unknown'), officialLineUrl);
 
   assert.ok(widget.includes("id: 'south',"));
-  assert.ok(widget.includes(`lineHref: '${officialLineUrl}'`));
+  assert.ok(widget.includes(`lineHref: '${southLineUrl}'`));
   assert.ok(widget.includes(`lineHref: '${eastLineUrl}'`));
   assert.ok(widget.includes('lineLink.href = store.lineHref'));
-  assert.ok(widget.includes("lineLink.textContent = store.id === 'east' ? '用 LINE 問東區時段' : '先進官方 LINE'"));
+  assert.ok(widget.includes("lineLink.textContent = store.id === 'east' ? '用 LINE 問東區時段' : '用 LINE 問南區時段'"));
+
+  const aliasesMatch = visit.match(/const storeAliases = \{[\s\S]*?\n    \};/);
+  const resolverMatch = visit.match(/function resolveEntryVariant\(\) \{[\s\S]*?\n    \}(?=\n\n    function buildStoreUrl)/);
+  const storeUrlMatch = visit.match(/function buildStoreUrl\(storeKey\) \{[\s\S]*?\n    \}(?=\n\n    function buildStoreLineUrl)/);
+  assert.ok(aliasesMatch && resolverMatch && storeUrlMatch, 'visit store resolution and URL builder should exist');
+  const resolveFor = (search) => vm.runInNewContext(
+    aliasesMatch[0] + '\n' + resolverMatch[0] + '\nresolveEntryVariant()',
+    { window: { location: { search } }, URLSearchParams }
+  );
+  for (const [search, expected] of [
+    ['', 'default'], ['?store=south', 'south'], ['?location=southstudio', 'south'],
+    ['?store=eaststudio', 'east'], ['?location=eastshop', 'east'],
+    ['?store=north', 'north-retired'], ['?location=northstore', 'north-retired'],
+    ['?store=studio', 'default'], ['?location=studio', 'default'],
+    ['?store=unknown', 'default'], ['?store=south&location=east', 'default'],
+    ['?store=east&location=studio', 'default'], ['?store=east&location=eaststudio', 'east']
+  ]) {
+    assert.equal(resolveFor(search), expected, 'wrong visit store for ' + search);
+  }
+  const buildStoreUrl = vm.runInNewContext('(' + storeUrlMatch[0] + ')', {
+    window: { location: { href: 'https://www.observe888.com/visit/?location=studio&utm_source=test&utm_medium=post' } },
+    URL
+  });
+  const chosenStore = new URL(buildStoreUrl('east'), 'https://www.observe888.com');
+  assert.equal(chosenStore.searchParams.get('store'), 'east');
+  assert.equal(chosenStore.searchParams.get('utm_source'), 'test');
+  assert.equal(chosenStore.searchParams.get('utm_medium'), 'post');
+  assert.equal(chosenStore.searchParams.has('location'), false);
+  assert.doesNotMatch(widget, /nominatim|fetchSuggestions/i);
+
+  const navScript = fs.readFileSync(path.join(root, 'observe888-bottom-nav.js'), 'utf8');
+  for (const [pathname, entryVariant, expectedBooking, current, aria] of [
+    ['/east', '', '/booking/?store=east', 'visit', 'location'],
+    ['/south/index.html', '', '/booking/?store=south', 'visit', 'location'],
+    ['/south/pricing', '', '/booking/', 'pricing', 'page'],
+    ['/visit/', 'east', '/booking/?store=east', 'visit', 'page'],
+    ['/visit/', 'default', '/booking/', 'visit', 'page'],
+    ['/visit/', 'north-retired', '/booking/', 'visit', 'page'],
+    ['/contact/', '', '/booking/', 'visit', 'location'],
+    ['/booking/', '', '#bookingLineLink', 'booking', 'page']
+  ]) {
+    const header = { href: '/booking/' };
+    const links = {};
+    const mock = {
+      currentScript: { src: 'https://www.observe888.com/observe888-bottom-nav.js' },
+      body: { dataset: { entryVariant }, classList: { add() {} }, appendChild() {} },
+      querySelector: selector => selector === '.site-head .site-book' ? header : null,
+      addEventListener() {},
+      createElement: () => ({
+        dataset: {}, setAttribute(key, value) { this[key] = value; },
+        appendChild(link) { links[link.dataset.bottomNavItem] = link; }
+      })
+    };
+    vm.runInNewContext(navScript, { document: mock, window: { location: { pathname } }, URL });
+    assert.equal(links[current]['aria-current'], aria, pathname);
+    assert.equal(Object.values(links).filter(link => link['aria-current']).length, 1);
+    assert.equal(links.booking.href, expectedBooking.startsWith('#') ? expectedBooking : 'https://www.observe888.com' + expectedBooking);
+    if (expectedBooking.includes('?')) assert.equal(header.href, links.booking.href);
+  }
+
+  const widgetScript = widget.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(widgetScript, 'locator script should exist');
+  for (const store of ['south', 'east']) {
+    const elements = new Map();
+    const element = (selector) => {
+      if (!elements.has(selector)) {
+        elements.set(selector, {
+          hidden: true, href: '', textContent: '', value: '', listeners: {},
+          addEventListener(type, callback) { this.listeners[type] = callback; },
+          click() { this.listeners.click?.(); }
+        });
+      }
+      return elements.get(selector);
+    };
+    const root = { querySelector: element };
+    const captured = [];
+    const opened = [];
+    const fakeDocument = {
+      body: { dataset: { entryVariant: store } },
+      currentScript: { closest: () => ({ querySelector: () => root }) }
+    };
+    const fakeWindow = {
+      location: { href: 'https://www.observe888.com/visit/?store=' + store + '&utm_source=test' },
+      Observe888Tracker: { track: (event, extra) => captured.push({ event, ...extra }) },
+      open: (url) => opened.push(url)
+    };
+    vm.runInNewContext(widgetScript, { document: fakeDocument, window: fakeWindow, URL, URLSearchParams });
+    const line = element('#observeLocatorLineCta');
+    const map = element('#observeLocatorPrimaryMap');
+    assert.equal(line.href, store === 'east' ? eastLineUrl : southLineUrl);
+    const mapUrl = new URL(map.href);
+    if (store === 'east') assert.equal(mapUrl.searchParams.get('query_place_id'), 'ChIJ8wyQnwl3bjQRso6Wcs4NP1g');
+    else assert.match(mapUrl.searchParams.get('query'), /明興路673號/);
+    const origin = '台南假地址隱私測試123';
+    element('#observeLocatorOrigin').value = origin;
+    element('[data-locator-action="route-selected"]').click();
+    const route = new URL(opened[0]);
+    assert.equal(route.searchParams.get('origin'), origin);
+    assert.match(route.searchParams.get('destination'), store === 'east' ? /新樓街65號/ : /明興路673號/);
+    if (store === 'east') assert.equal(route.searchParams.get('destination_place_id'), 'ChIJ8wyQnwl3bjQRso6Wcs4NP1g');
+    assert.equal(captured[0].event, 'click_map_' + store);
+    assert.equal(captured[0].store, store);
+    assert.equal(captured[0].cta_position, 'route_planner');
+    const analyticsUrl = new URL(captured[0].href);
+    assert.equal(analyticsUrl.searchParams.has('origin'), false);
+    route.searchParams.delete('origin');
+    assert.equal(analyticsUrl.href, route.href);
+    assert.equal(JSON.stringify(captured).includes(origin), false, 'tracking must not contain the route origin');
+    element('#observeLocatorOrigin').value = '';
+    element('[data-locator-action="route-selected"]').click();
+    assert.equal(new URL(opened[1]).searchParams.has('origin'), false);
+  }
 
   assert.match(pricing, /"about": \[[\s\S]+?#south-location[\s\S]+?#east-location[\s\S]+?\]/);
   assert.match(pricing, /"target": "https:\/\/www\.observe888\.com\/visit\/"/);

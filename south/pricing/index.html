@@ -5,385 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
   <title>台南整復推拿費用 NT$300–1000｜南區店與東區工作室｜見觀結構調理</title>
-  <meta name="description" content="台南整復推拿、整骨費用怎麼算？見觀南區店與東區工作室照時間算、不另收評估費：單一部位約 15 分鐘內 NT$300；一般整理 40 分鐘內 NT$500（落枕、閃腰、肩頸腰背卡住多在這一級）；超過 40 分鐘 NT$800；超過 55 分鐘 NT$1000。初診、回診同一套。">
+  <meta name="description" content="見觀南區店與東區工作室同價：短單部位、狀態單純約 15 分鐘內 NT$300；一般整理 40 分鐘內 NT$500；超過 40 分鐘 NT$800；超過 55 分鐘、約一小時 NT$1000。初診、回診相同，不另收評估費。">
   <style>
-    :root {
-      color-scheme: light;
-      --bg: var(--paper-bg);
-      --paper: var(--surface);
-      --line: var(--border-soft);
-      --text: var(--wood);
-      --muted: var(--muted-copy);
-      --accent: var(--copper);
-      --forest: var(--wood);
-      --shadow: none;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: var(--paper-bg);
-    }
-
-    a {
-      color: inherit;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .shell {
-      width: min(1240px, calc(100vw - 28px));
-      margin: 0 auto;
-      padding: 22px 0 56px;
-      display: grid;
-      gap: 18px;
-    }
-
-    .topnav {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 20px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(87, 63, 48, 0.07);
-    }
-
-    .back-link:hover,
-    .back-link:focus {
-      background: rgba(87, 63, 48, 0.13);
-    }
-
-    .topnav-brand {
-      margin-left: auto;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .hero {
-      padding: 28px 24px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 12px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(46, 94, 75, 0.1);
-      color: var(--forest);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--forest);
-      box-shadow: 0 0 0 4px rgba(46, 94, 75, 0.12);
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: clamp(24px, 3.5vw, 36px);
-      line-height: 1.25;
-      letter-spacing: 0.02em;
-    }
-
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 2px;
-    }
-
-    .info-card {
-      display: grid;
-      gap: 16px;
-      padding: 24px;
-      border: 1px solid rgba(46, 94, 75, 0.18);
-      border-radius: 24px;
-      background: rgba(46, 94, 75, 0.04);
-      box-shadow: 0 8px 28px rgba(46, 94, 75, 0.06);
-    }
-
-    .info-card-label {
-      display: inline-flex;
-      width: fit-content;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(46, 94, 75, 0.1);
-      color: var(--forest);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-
-    .info-card h2 {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 22px;
-      line-height: 1.35;
-      letter-spacing: 0.02em;
-    }
-
-    .info-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.85;
-    }
-
-    .price-block {
-      display: grid;
-      gap: 12px;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: var(--paper);
-      box-shadow: 0 8px 28px rgba(68, 45, 30, 0.08);
-    }
-
-    .price-block-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .price-range {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 38px;
-      font-weight: 700;
-      color: var(--forest);
-      letter-spacing: -0.01em;
-      line-height: 1;
-    }
-
-    .price-range .currency {
-      font-size: 16px;
-      font-weight: 800;
-      vertical-align: top;
-      margin-top: 5px;
-      display: inline-block;
-    }
-
-    .price-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .price-tag {
-      display: inline-flex;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(46, 94, 75, 0.08);
-      color: var(--forest);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-
-    .price-block p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .price-tier-list {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .price-tier {
-      display: grid;
-      gap: 6px;
-      padding: 14px 15px;
-      border-radius: 18px;
-      background: rgba(87, 63, 48, 0.06);
-      border: 1px solid rgba(87, 63, 48, 0.1);
-    }
-
-    .price-tier strong {
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.45;
-    }
-
-    .price-tier span {
-      color: var(--forest);
-      font-size: 18px;
-      font-weight: 900;
-      line-height: 1.3;
-    }
-
-    .price-tier small {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    .notice {
-      margin: 0;
-      padding: 16px 20px;
-      border-radius: 18px;
-      background: rgba(87, 63, 48, 0.05);
-      border: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .cta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 22px 24px;
-      border: 1px solid rgba(46, 94, 75, 0.18);
-      border-radius: 28px;
-      background: rgba(46, 94, 75, 0.04);
-      box-shadow: var(--shadow);
-      align-items: center;
-    }
-
-    .cta-strip-copy {
-      flex: 1 1 160px;
-    }
-
-    .cta-strip-copy strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 2px;
-    }
-
-    .cta-strip-copy p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0 18px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--forest);
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      box-shadow: 0 16px 28px rgba(36, 72, 58, 0.22);
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .button.is-ghost {
-      background: rgba(46, 94, 75, 0.08);
-      color: var(--forest);
-      box-shadow: none;
-    }
-
-    @media (max-width: 720px) {
-      .shell {
-        width: min(100vw - 16px, 1240px);
-        padding: max(12px, env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
-      }
-
-      .topnav {
-        border-radius: 22px;
-        padding: 12px 16px;
-      }
-
-      .hero {
-        padding: 20px 18px;
-        border-radius: 22px;
-      }
-
-      .info-card,
-      .price-block {
-        border-radius: 20px;
-        padding: 20px 18px;
-      }
-
-      .price-tier-list {
-        grid-template-columns: 1fr;
-      }
-
-      .cta-strip {
-        padding: 18px;
-        border-radius: 22px;
-      }
-
-      .button {
-        width: 100%;
-        min-height: 50px;
-        font-size: 16px;
-      }
-
-      .hero-actions {
-        display: grid;
-      }
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .price-content { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 20px 0 56px; }
+    .price-content h1, .price-content h2, .price-content p { margin: 0; }
+    .price-content a { scroll-margin-block: 24px 120px; }
+    .price-content h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.25; margin-bottom: 8px; }
+    .price-intro { font-size: 16px; line-height: 1.55; }
+    .price-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid rgba(125, 62, 32, .5); }
+    .price-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid rgba(125, 62, 32, .32); }
+    .price-tier-name { display: block; color: #211915; font-size: 17px; line-height: 1.35; }
+    .price-detail { font-size: 16px; line-height: 1.5; }
+    .price-keep { white-space: nowrap; }
+    .price-amount { color: #7d3e20; font-size: 21px; font-weight: 800; white-space: nowrap; }
+    .price-after-list { margin-top: 14px !important; font-size: 16px; line-height: 1.65; }
+    .price-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .price-line, .price-phone { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 999px; font-size: 16px; font-weight: 750; line-height: 1.4; text-align: center; text-decoration: none; }
+    .price-line { border: 1px solid #176b52; background: #176b52; color: #fff; }
+    .price-line:hover { background: #125940; }
+    .price-phone { border: 1px solid #7d3e20; color: #211915; }
+    .price-section { border-top: 1px solid rgba(125, 62, 32, .32); margin-top: 32px; padding-top: 22px; }
+    .price-section h2 { font-size: 22px; line-height: 1.4; margin-bottom: 10px; }
+    .price-section p { font-size: 16px; line-height: 1.8; }
+    .price-section p + p { margin-top: 12px; }
+    .price-link { color: #7d3e20; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+    .price-quick-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; }
+    .price-quick-links a { display: inline-flex; min-height: 44px; align-items: center; }
+    @media (max-width: 480px) { .price-content { width: calc(100% - 32px); padding-top: 18px; } .price-actions { display: grid; } }
   </style>
-  <link rel="stylesheet" href="../../observe888-design-system.css">
+  <link rel="stylesheet" href="/observe888-design-system.css?v=20261228">
   <link rel="canonical" href="https://www.observe888.com/south/pricing/">
-  <meta property="og:image" content="https://www.observe888.com/assets/gmb/south-single-30-40-card-s0.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="1200">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://www.observe888.com/assets/brand/observe888-logo-square-2026-06-26.png">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="台南整復推拿費用 NT$300–1000｜南區店與東區工作室｜見觀結構調理">
-  <meta name="twitter:description" content="台南整復推拿、整骨費用怎麼算？見觀南區店與東區工作室照時間算、不另收評估費：單一部位約 15 分鐘內 NT$300；一般整理 40 分鐘內 NT$500（落枕、閃腰、肩頸腰背卡住多在這一級）；超過 40 分鐘 NT$800；超過 55 分鐘 NT$1000。初診、回診同一套。">
-  <meta name="twitter:image" content="https://www.observe888.com/assets/gmb/south-single-30-40-card-s0.png">
+  <meta name="twitter:description" content="見觀南區店與東區工作室同價：短單部位、狀態單純約 15 分鐘內 NT$300；一般整理 40 分鐘內 NT$500；超過 40 分鐘 NT$800；超過 55 分鐘、約一小時 NT$1000。初診、回診相同，不另收評估費。">
+  <meta name="twitter:image" content="https://www.observe888.com/assets/brand/observe888-logo-square-2026-06-26.png">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -393,7 +52,7 @@
       "@id": "https://www.observe888.com/south/pricing/#webpage",
       "url": "https://www.observe888.com/south/pricing/",
       "name": "台南整復推拿費用 NT$300–1000｜南區店與東區工作室｜見觀結構調理",
-      "description": "台南整復推拿、整骨費用怎麼算？見觀南區店與東區工作室單次 NT$300-1000，依當次處理時間與內容確認；常見需求、服務差異與預約方式都在這頁。",
+      "description": "見觀南區店與東區工作室採同一套費用：短單部位、狀態單純約 15 分鐘內 NT$300；一般整理 40 分鐘內 NT$500；超過 40 分鐘 NT$800；超過 55 分鐘、約一小時 NT$1000。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://www.observe888.com/#website"
@@ -442,23 +101,38 @@
         },
         {
           "@type": "Offer",
-          "name": "常見單次結構調理",
+          "name": "一般整理",
           "priceSpecification": {
             "@type": "PriceSpecification",
-            "minPrice": "500",
-            "maxPrice": "800",
+            "price": "500",
             "priceCurrency": "TWD"
           },
           "availability": "https://schema.org/InStock",
           "url": "https://www.observe888.com/south/pricing/",
-          "description": "一般整理 40 分鐘內 NT$500；超過 40 分鐘 NT$800。費用照處理時間對照，不另收評估費。",
+          "description": "一般整理 40 分鐘內，當次費用為 NT$500。",
           "itemOffered": {
             "@type": "Service",
             "name": "南區店與東區工作室單次結構調理",
             "provider": {
               "@id": "https://www.observe888.com/#organization"
             },
-            "areaServed": "台南市南區與東區"
+            "areaServed": "台南市南區與東區",
+            "@id": "https://www.observe888.com/south/pricing/#single-service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "時間較長的整理",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "price": "800",
+            "priceCurrency": "TWD"
+          },
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.observe888.com/south/pricing/",
+          "description": "處理超過 40 分鐘，當次費用為 NT$800；超過 55 分鐘、約一小時為 NT$1000。",
+          "itemOffered": {
+            "@id": "https://www.observe888.com/south/pricing/#single-service"
           }
         },
         {
@@ -471,7 +145,7 @@
           },
           "availability": "https://schema.org/InStock",
           "url": "https://www.observe888.com/south/pricing/",
-          "description": "如果狀況較複雜，處理超過 55 分鐘、約一小時，當次費用為 NT$1000。結束時一起看時間對照。",
+          "description": "處理超過 55 分鐘、約一小時，當次費用為 NT$1000。結束時一起看時間對照。",
           "itemOffered": {
             "@type": "Service",
             "name": "南區店與東區工作室單次預約",
@@ -510,87 +184,75 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../../observe888-bottom-nav.css">
+  <link rel="stylesheet" href="/observe888-bottom-nav.css?v=20261228">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="見觀結構">
+  <meta property="og:title" content="台南整復推拿費用 NT$300–1000｜南區店與東區工作室｜見觀結構調理">
+  <meta property="og:description" content="見觀南區店與東區工作室同價：短單部位、狀態單純約 15 分鐘內 NT$300；一般整理 40 分鐘內 NT$500；超過 40 分鐘 NT$800；超過 55 分鐘、約一小時 NT$1000。初診、回診相同，不另收評估費。">
+  <meta property="og:url" content="https://www.observe888.com/south/pricing/">
+  <meta property="og:image:alt" content="見觀結構品牌標誌">
+  <meta name="twitter:image:alt" content="見觀結構品牌標誌">
 </head>
 <body>
-  <main class="site-shell shell">
-    <nav class="topnav compact-topnav" aria-label="頁面導覽">
-      <a class="back-link" href="../../visit/">← 返回到店導航</a>
-      <span class="topnav-brand">見觀結構調理整復所</span>
+  <header class="site-head">
+    <a class="site-brand" href="/"><img src="/assets/brand/observe888-logo-square-2026-06-26.png" width="50" height="50" alt="">見觀結構調理整復所</a>
+    <nav aria-label="主要導覽">
+      <a href="/about/">關於</a>
+      <a class="wide-link" href="/visit/">店點</a>
+      <a class="wide-link" aria-current="page" href="/south/pricing/">費用</a>
+      <a class="wide-link" href="/notes/">筆記</a>
+      <a href="/faq/">常見問題</a>
+      <a class="wide-link site-book" href="/booking/">預約</a>
     </nav>
-
-    <header class="hero">
-      <span class="eyebrow">服務與費用</span>
-      <h1>南區店與東區工作室服務與費用</h1>
-      <p>見觀不是用套餐硬切，而是依本次處理內容與時間自然分層。短單部位 NT$300（約 15 分鐘內）；一般整理 40 分鐘內 NT$500；超過 40 分鐘 NT$800；超過 55 分鐘、約一小時 NT$1000。初診、回診同一套，不另收評估費。</p>
-      <div class="hero-actions">
-        <a id="southPricingHeroLineCta" class="cta button is-forest" href="https://line.me/ti/p/~@483yvmiw">LINE 留需求，確認本次適合哪一種費用</a>
-        <a id="southPricingHeroCallCta" class="cta button" href="tel:0973728670">撥打 0973-728-670 確認時段</a>
-        <a id="southPricingHeroVisitCta" class="cta button is-ghost" href="../../visit/">查看南區與東區導航</a>
-        <a class="cta button is-ghost" href="../../services/tainan-tuina/">台南整復推拿怎麼選</a>
-      </div>
+  </header>
+  <main class="price-content">
+    <header>
+      <h1>服務與費用</h1>
+      <p class="price-intro">南區店與東區工作室同價，初診、回診相同，不另收評估費。</p>
     </header>
 
-    <div id="pricing" class="price-block">
-      <span class="price-block-label">常見費用</span>
-      <div class="price-range"><span class="currency">NT$</span>500 / 800</div>
-      <div class="price-meta">
-        <span class="price-tag">一般整理 40 分鐘內 NT$500</span>
-        <span class="price-tag">超過 40 分鐘 NT$800</span>
+    <section id="pricing" aria-label="四檔費用">
+      <ol class="price-list">
+        <li><div><strong class="price-tier-name">短單部位</strong><p class="price-detail">約 15 分鐘內，單一部位、<span class="price-keep">狀態單純</span></p></div><span class="price-amount">NT$300</span></li>
+        <li><div><strong class="price-tier-name">一般整理</strong><p class="price-detail">40 分鐘內</p></div><span class="price-amount">NT$500</span></li>
+        <li><div><strong class="price-tier-name">時間較長</strong><p class="price-detail">超過 40 分鐘</p></div><span class="price-amount">NT$800</span></li>
+        <li><div><strong class="price-tier-name">延長整理</strong><p class="price-detail">超過 55 分鐘、約一小時</p></div><span class="price-amount">NT$1000</span></li>
+      </ol>
+      <p class="price-after-list">不用先選價位。開始前會說明預估時間和費用，需要延長會先和你確認，結束時再一起核對時間。</p>
+      <div class="price-actions">
+        <a id="southPricingHeroLineCta" class="price-line" href="https://line.me/ti/p/~@483yvmiw">用 LINE 詢問費用</a>
+        <a id="southPricingHeroCallCta" class="price-phone" href="tel:0973728670">電話詢問時段 0973-728-670</a>
       </div>
-      <div class="price-tier-list" aria-label="費用分層">
-        <div class="price-tier">
-          <strong>短單部位</strong>
-          <span>NT$300</span>
-          <small>約 15 分鐘內，單一部位、狀態單純時使用。</small>
-        </div>
-        <div class="price-tier">
-          <strong>一般整理</strong>
-          <span>NT$500</span>
-          <small>40 分鐘內，多數落枕、閃腰、肩頸腰背卡住適用。</small>
-        </div>
-        <div class="price-tier">
-          <strong>時間較長</strong>
-          <span>NT$800</span>
-          <small>超過 40 分鐘。多處連動、累積較久，需要較多時間。</small>
-        </div>
-        <div class="price-tier">
-          <strong>延長整理</strong>
-          <span>NT$1000</span>
-          <small>超過 55 分鐘、約一小時。範圍較大、結構較複雜、回測較多。</small>
-        </div>
+      <div class="price-quick-links">
+        <a id="southPricingHeroVisitCta" class="price-link" href="/visit/">查看南區與東區導航</a>
+        <a class="price-link" href="/services/tainan-tuina/">看整復推拿服務說明</a>
       </div>
-      <p>南區店與東區工作室採同一套費用邏輯。實際費用依本次處理內容、時間長度與現場狀態確認。</p>
-    </div>
+    </section>
 
-    <div id="consumer-needs" class="info-card">
-      <span class="info-card-label">常見搜尋需求</span>
-      <h2>在找台南運動按摩或台南筋膜放鬆？</h2>
-      <p>很多人是因為運動後緊繃、久坐後腰背卡住，或肩頸一直硬，才開始搜尋運動按摩或筋膜放鬆。見觀會先看你怎麼卡住，再把身體結構、出力方式與動作情境一起整理，依這次需要的內容與時間安排。</p>
-      <p>想先分清楚運動按摩、筋膜放鬆和整復推拿的差異，可以看 <a href="../../services/tainan-tuina/#compareTitle">台南整復推拿服務說明</a>，或到 <a href="../../faq/#search-terms">FAQ 搜尋詞彙說明</a>；費用仍依上方級距與當次安排確認。</p>
-    </div>
+    <section id="consumer-needs" class="price-section">
+      <h2>運動按摩、筋膜放鬆與整復推拿</h2>
+      <p>運動後緊繃、久坐後腰背卡住，或肩頸一直硬時，可以用自己的話說明動作與感受。見觀會依這次需要的內容與時間安排。</p>
+      <p>想了解差異，可以看 <a class="price-link" href="/services/tainan-tuina/#compareTitle">整復推拿服務說明</a>，或到 <a class="price-link" href="/faq/#search-terms">常見說法怎麼看</a>。</p>
+    </section>
 
-    <p class="notice">本頁費用為一般單次到店參考。時段、服務內容與實際安排，仍以電話或 LINE 確認為準。</p>
-
-    <div class="info-card">
-      <span class="info-card-label">工作室說明</span>
-      <h2>一對一整理・南區與東區</h2>
+    <section class="price-section">
+      <h2>南區店與東區工作室</h2>
       <p>南區店位於台南市南區明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。</p>
-      <p>東區工作室位於台南市東區新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。東區沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。適合希望一對一處理、節奏較慢、環境較安靜的朋友。若還在比較台南整復推拿、台南整骨推薦或見觀做法，先看 <a href="../../services/tainan-tuina/">台南整復推拿服務說明</a>；來店前再以電話或 LINE 確認時段與服務內容。</p>
-    </div>
+      <p>東區工作室位於台南市東區新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。東區沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。</p>
+    </section>
 
-    <div class="cta-strip">
-      <div class="cta-strip-copy">
-        <strong>不用先自己判斷費用級距</strong>
-        <p>先留下位置、動作、左右差與可配合時段；想快一點確認時段，也可以直接來電。</p>
+    <section class="price-section">
+      <h2>詢問時段與費用</h2>
+      <p>先留下位置、動作、左右差與可配合時段；想確認南區時段，也可以直接來電。</p>
+      <div class="price-quick-links">
+        <a id="southPricingLineCta" class="price-link" href="https://line.me/ti/p/~@483yvmiw">用 LINE 詢問費用</a>
+        <a id="southPricingCallCta" class="price-link" href="tel:0973728670">電話詢問時段 0973-728-670</a>
       </div>
-      <a id="southPricingLineCta" class="cta button is-forest" href="https://line.me/ti/p/~@483yvmiw">LINE 留需求，確認本次適合哪一種費用</a>
-      <a id="southPricingCallCta" class="cta button" href="tel:0973728670">撥打 0973-728-670 確認時段</a>
-    </div>
+    </section>
   </main>
-
-  <script src="../../observe888-tracking-config.js"></script>
-  <script src="../../observe888-tracking.js"></script>
+  <script src="/observe888-tracking-config.js"></script>
+  <script src="/observe888-tracking.js?v=20261228"></script>
   <script>
     const southPricingTracker = window.Observe888Tracker;
 
@@ -629,6 +291,6 @@
       });
     }
   </script>
-  <script src="../../observe888-bottom-nav.js"></script>
+  <script src="/observe888-bottom-nav.js?v=20261228"></script>
 </body>
 </html>

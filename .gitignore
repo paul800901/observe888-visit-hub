@@ -8,3 +8,15 @@
 !.evn.example
 !.evn.*.example
 _local/
+
+# Retired website assets kept locally
+/assets/gmb/storefront-source-photos-2026-05-20/
+/assets/gmb/photo-refresh-2026-05-19/*
+!/assets/gmb/photo-refresh-2026-05-19/south/
+/assets/gmb/photo-refresh-2026-05-19/south/*
+!/assets/gmb/photo-refresh-2026-05-19/south/01-south-storefront-building.jpg
+!/assets/gmb/photo-refresh-2026-05-19/south/02-south-storefront-front.jpg
+/assets/gmb/south-single-30-40-card-*.png
+/assets/gmb/south-workstudio-card-*.png
+/booking/priority-slots.json
+/tools/README.md

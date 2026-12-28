@@ -1,128 +1,116 @@
-.observe-bottom-nav-ready {
-  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+/* 一般頁面共用。兩店 LINE 專頁只保留各店的聯絡動作。 */
+:root {
+  --nav-ink: #211915;
+  --nav-accent: #7d3e20;
+  --nav-line: #176b52;
+  --nav-room: 0px;
 }
-
-.observe-bottom-nav {
-  position: fixed;
-  left: 50%;
-  bottom: max(10px, env(safe-area-inset-bottom, 0px));
-  z-index: 80;
-  width: min(560px, calc(100vw - 18px));
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  padding: 8px;
-  border: 1px solid var(--line, rgba(87, 63, 48, 0.14));
-  border-radius: 24px;
-  background: rgba(255, 251, 245, 0.94);
-  box-shadow: 0 18px 44px rgba(68, 45, 30, 0.18);
-  transform: translateX(-50%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.observe-bottom-nav__item {
+html { scroll-padding-block: 16px calc(16px + var(--nav-room)); }
+body.observe-bottom-nav-ready { padding-bottom: var(--nav-room); }
+.site-head {
+  width: min(1040px, 100% - 40px);
+  margin-inline: auto;
+  padding-block: 18px;
   display: flex;
-  min-width: 0;
-  min-height: 58px;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border-radius: 18px;
-  color: var(--muted, #6f5a49);
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.2;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(33, 25, 21, .17);
+  font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+.site-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--nav-ink);
   text-decoration: none;
-  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 650;
+  white-space: nowrap;
 }
-
-.observe-bottom-nav__item:active {
-  transform: translateY(1px);
+.site-head .site-brand { gap: 10px; font-size: 18px; font-weight: 750; }
+.site-brand img { width: 50px; height: 50px; border-radius: 10px; }
+.site-head nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); }
+.site-head nav a:is(:hover,[aria-current]) { color: var(--nav-accent); text-decoration: underline; text-underline-offset: 7px; }
+.site-head nav .site-book { background: var(--nav-ink); color: #fff; padding: 0 24px; border-radius: 32px; }
+.site-head nav .site-book:is(:hover,[aria-current]) { background: var(--nav-accent); color: #fff; }
+.observe-bottom-nav { display: none; }
+:where(.site-shell, .site-head, .observe-bottom-nav, main, footer) :is(a, button, input, summary, select):focus-visible {
+  outline: 3px solid #7d3e20;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
-
-.observe-bottom-nav__icon {
-  display: grid;
-  width: 22px;
-  height: 22px;
-  place-items: center;
-}
-
-.observe-bottom-nav__icon svg {
-  display: block;
-  width: 21px;
-  height: 21px;
-  stroke-width: 2.2;
-}
-
-.observe-bottom-nav__item[aria-current="page"]:not(.observe-bottom-nav__item--visit) {
-  background: rgba(87, 63, 48, 0.08);
-  color: var(--text, #3f2e22);
-}
-
-.observe-bottom-nav__item--visit {
-  background: var(--accent, #a14f2a);
-  color: #fff;
-  box-shadow: 0 12px 24px rgba(126, 56, 29, 0.24);
-}
-
-.observe-bottom-nav__item--visit[aria-current="page"] {
-  background: var(--forest, #2e5e4b);
-}
-
-@media (min-width: 1280px) {
-  .observe-bottom-nav-ready {
-    padding-bottom: 0;
-  }
-
+@media screen and (max-width: 900px) {
+  :root { --nav-room: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  .site-head { padding-block: 10px; }
+  .site-head .site-brand { font-size: 16px; gap: 7px; }
+  .site-head .site-brand img { width: 42px; height: 42px; }
+  .site-head nav { gap: 16px; }
+  .site-head nav a { font-size: 14px; }
+  .site-head nav .wide-link { display: none; }
   .observe-bottom-nav {
-    top: 50%;
-    right: 16px;
-    bottom: auto;
-    left: auto;
-    width: 76px;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 28px;
-    transform: translateY(-50%);
+    display: grid;
+    position: fixed;
+    z-index: 80;
+    inset: auto 0 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 5px max(8px, (100% - 600px) / 2, env(safe-area-inset-right), env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom, 0px));
+    background: #fdfbf7;
+    border-top: 1px solid #d9cbb8;
+    box-shadow: 0 -3px 14px rgb(33 25 21 / 5%);
   }
-
   .observe-bottom-nav__item {
-    min-height: 64px;
+    display: flex;
     flex-direction: column;
-    padding: 7px 4px;
-    border-radius: 18px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 420px) {
-  .observe-bottom-nav {
-    width: calc(100vw - 12px);
+    align-items: center;
+    justify-content: center;
     gap: 3px;
-    padding: 6px;
-    border-radius: 20px;
+    min-height: 57px;
+    min-width: 0;
+    margin-inline: 3px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    color: #58493d;
+    line-height: 1.3;
   }
-
-  .observe-bottom-nav__item {
-    min-height: 56px;
-    border-radius: 16px;
-    font-size: 12px;
+  .observe-bottom-nav__icon svg { display: block; width: 21px; height: 21px; stroke-width: 1.9; }
+  .observe-bottom-nav__item[aria-current] {
+    color: var(--nav-accent);
+    background: #f2e6d6;
+    font-weight: 800;
   }
-
-  .observe-bottom-nav__icon {
-    width: 20px;
-    height: 20px;
-  }
+  .observe-bottom-nav .observe-bottom-nav__item--booking { background: var(--nav-ink); color: #fff; }
+  .observe-bottom-nav .observe-bottom-nav__item--booking[aria-current] { background: var(--nav-accent); }
+  .observe-bottom-nav__item:active { transform: translateY(1px); }
+}
+@media screen and (max-width: 400px) {
+  .site-head { width: calc(100% - 32px); gap: 6px; }
+  .site-head nav { gap: 12px; }
+  .site-head .site-brand { font-size: clamp(14px, 4.15vw, 16px); }
+  .site-head .site-brand img { width: 36px; height: 36px; }
+}
+@media screen and (max-width: 359px) {
+  .site-head nav { gap: 9px; }
+  .site-head nav a { font-size: 13px; }
+  .site-head .site-brand { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .observe-bottom-nav__item:active { transform: none; }
 }
 
-@media print {
-  .observe-bottom-nav {
-    display: none;
-  }
-
-  .observe-bottom-nav-ready {
-    padding-bottom: 0;
-  }
+/* 保留兩支影片的動作與字幕。 */
+.clip-frame { position: relative; display: block; overflow: hidden; border-radius: 8px; }
+.clip-frame img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 54%; }
+.clip-frame::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 12px 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #211915d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l12-7z' fill='white'/%3E%3C/svg%3E") center / 22px no-repeat;
 }

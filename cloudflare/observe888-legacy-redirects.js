@@ -8,7 +8,7 @@ const securityHeaders = {
     "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
-    "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://static.cloudflareinsights.com https://cloudflareinsights.com https://nominatim.openstreetmap.org https://connect.facebook.net https://www.facebook.com",
+    "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.google.com https://static.cloudflareinsights.com https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com",
     "frame-src https://www.google.com https://maps.google.com",
     "form-action 'self' https://docs.google.com https://liff.line.me https://line.me",
     "upgrade-insecure-requests",
@@ -81,24 +81,38 @@ function contentTypeFor(pathname) {
   return contentTypes.get(extension);
 }
 
-async function fetchPublishedSource(request, pathname) {
-  let upstreamResponse;
-  let sourcePath;
-
-  for (const candidate of sourceCandidates(pathname)) {
-    sourcePath = candidate;
-    upstreamResponse = await fetch(`${githubRawBase}${candidate}`, {
-      cf: { cacheEverything: true, cacheTtl: 300 },
-      method: "GET",
-    });
-
-    if (upstreamResponse.status !== 404) {
-      break;
-    }
+// Use one path for access checks, legacy redirects and the upstream request.
+function canonicalPath(pathname) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return null;
   }
+  if (/[%\\\u0000-\u001f\u007f]/.test(decoded)) return null;
+  const parts = decoded.split(/\/+/);
+  if (parts.some((part) => part === "." || part === "..")) return null;
+  return parts.map(encodeURIComponent).join("/");
+}
 
+function isInternalPath(path) {
+  if (path.split("/").some((part) => part.startsWith(".") && part !== ".well-known")) return true;
+  if (path.endsWith(".md") || path === "/cname" || path === "/booking/priority-slots.json") return true;
+  if (["/tools", "/cloudflare", "/_local"].some((dir) => path === dir || path.startsWith(dir + "/"))) return true;
+  if (/^\/assets\/gmb\/storefront-source-photos-2026-05-20(?:\/|$)/.test(path)) return true;
+  if (/^\/assets\/gmb\/south-(single-30-40|workstudio)-card-(148x100|s0)\.png$/.test(path)) return true;
+  if (/^\/assets\/gmb\/photo-refresh-2026-05-19(?:\/|$)/.test(path)) {
+    const south = "/assets/gmb/photo-refresh-2026-05-19/south/";
+    return path !== south + "01-south-storefront-building.jpg" &&
+      path !== south + "02-south-storefront-front.jpg";
+  }
+  return false;
+}
+
+async function publishedResponse(request, upstreamResponse, sourcePath) {
+  if (request.method === "HEAD") await upstreamResponse.body?.cancel();
   const headers = new Headers(upstreamResponse.headers);
-  const contentType = contentTypeFor(sourcePath);
+  const contentType = sourcePath && contentTypeFor(sourcePath);
   if (contentType) {
     headers.set("Content-Type", contentType);
   }
@@ -111,15 +125,89 @@ async function fetchPublishedSource(request, pathname) {
   });
 }
 
+async function notFoundResponse(request, originalResponse) {
+  try {
+    const page = await fetch(`${githubRawBase}/404.html`, {
+      cf: { cacheEverything: true, cacheTtl: 300 },
+      method: "GET",
+      redirect: "manual",
+    });
+    if (page.status === 200) {
+      await originalResponse?.body?.cancel();
+      if (request.method === "HEAD") await page.body?.cancel();
+      const headers = new Headers(page.headers);
+      headers.set("Content-Type", "text/html; charset=utf-8");
+      headers.set("X-Observe-Origin", "github-raw-main");
+      return new Response(request.method === "HEAD" ? null : page.body, {
+        status: 404,
+        headers,
+      });
+    }
+    await page.body?.cancel();
+  } catch {
+    // Keep the original 404 if the custom page cannot be fetched.
+  }
+
+  if (originalResponse) {
+    return publishedResponse(request, originalResponse);
+  }
+  return new Response(request.method === "HEAD" ? null : "404: Not Found", {
+    status: 404,
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
+
+async function fetchPublishedSource(request, pathname) {
+  let upstreamResponse;
+  let sourcePath;
+  const candidates = sourceCandidates(pathname);
+
+  for (const candidate of candidates) {
+    sourcePath = candidate;
+    upstreamResponse = await fetch(`${githubRawBase}${candidate}`, {
+      cf: { cacheEverything: true, cacheTtl: 300 },
+      method: "GET",
+      redirect: "manual",
+    });
+
+    if (upstreamResponse.status >= 300 && upstreamResponse.status < 400) {
+      await upstreamResponse.body?.cancel();
+      return notFoundResponse(request);
+    }
+    if (upstreamResponse.status !== 404) {
+      break;
+    }
+    if (candidate !== candidates.at(-1)) await upstreamResponse.body?.cancel();
+  }
+
+  if (upstreamResponse.status === 404) {
+    return notFoundResponse(request, upstreamResponse);
+  }
+
+  if (candidates.length === 2 && sourcePath === candidates[1] && upstreamResponse.status === 200) {
+    await upstreamResponse.body?.cancel();
+    const target = new URL(request.url);
+    target.pathname = pathname + "/";
+    return Response.redirect(target.toString(), 301);
+  }
+
+  return publishedResponse(request, upstreamResponse, sourcePath);
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const path = url.pathname.toLowerCase();
+    const pathname = canonicalPath(url.pathname);
+    const path = pathname?.toLowerCase();
 
     if (url.hostname === "observe888.com") {
       url.protocol = "https:";
       url.hostname = "www.observe888.com";
       return withSecurityHeaders(Response.redirect(url.toString(), 301));
+    }
+
+    if (!path || isInternalPath(path)) {
+      return withSecurityHeaders(await notFoundResponse(request));
     }
 
     const redirect = (targetPath) => {
@@ -188,6 +276,6 @@ export default {
       return redirect("/visit/");
     }
 
-    return withSecurityHeaders(await fetchPublishedSource(request, url.pathname));
+    return withSecurityHeaders(await fetchPublishedSource(request, pathname));
   },
 };

@@ -246,11 +246,16 @@
     if (eventCategory === 'page_view' || normalizedName.startsWith('page_view')) {
       return 'page_view';
     }
-    if (ctaType === 'line' || normalizedName.startsWith('click_line')) {
+    if (ctaType === 'line') {
       return 'line_click';
     }
-    if (['call', 'map', 'map_external', 'directions', 'booking', 'form', 'visit'].includes(ctaType)
-      || normalizedName.startsWith('click_call')
+    if (['call', 'map', 'map_external', 'directions', 'booking', 'calendar_booking', 'form', 'visit'].includes(ctaType)) {
+      return 'click';
+    }
+    if (normalizedName.startsWith('click_line')) {
+      return 'line_click';
+    }
+    if (normalizedName.startsWith('click_call')
       || normalizedName.startsWith('click_map')
       || normalizedName.startsWith('click_booking')
       || normalizedName.startsWith('click_form')
@@ -268,7 +273,7 @@
     if (ctaType === 'line') return 'LINE';
     if (ctaType === 'call') return 'PHONE';
     if (['map', 'map_external', 'directions'].includes(ctaType)) return 'MAP';
-    if (ctaType === 'booking') return 'BOOKING';
+    if (ctaType === 'booking' || ctaType === 'calendar_booking') return 'BOOKING';
     if (ctaType === 'form') return 'FORM';
     if (ctaType === 'visit') return 'VISIT';
     return '';
@@ -481,23 +486,27 @@
     const ctaType = String(extra && extra.cta_type || payload && payload.cta_type || '').trim().toLowerCase();
     const contactChannel = String(payload && payload.contact_channel || '').trim().toUpperCase();
 
-    if (ctaType === 'line' || contactChannel === 'LINE' || normalizedName.startsWith('click_line')) {
+    if (ctaType === 'line') {
       // Meta suppresses unverified custom events. Keep the first-party/GA event
       // name as click_line_* while reporting the verified standard Lead event
       // to Meta so LINE clicks can be used for delivery optimization.
       return { method: 'track', name: 'Lead' };
     }
-    if (ctaType === 'call' || contactChannel === 'PHONE' || normalizedName.startsWith('click_call')) {
+    if (ctaType === 'call') {
       return { method: 'track', name: 'Contact' };
     }
-    if (ctaType === 'booking' || ctaType === 'form'
-      || contactChannel === 'BOOKING' || contactChannel === 'FORM'
-      || normalizedName.startsWith('click_booking') || normalizedName.startsWith('click_form')) {
+    if (['booking', 'calendar_booking', 'form'].includes(ctaType)) {
       return { method: 'track', name: 'Schedule' };
     }
-    if (['map', 'map_external', 'directions', 'visit'].includes(ctaType)
-      || ['MAP', 'VISIT'].includes(contactChannel)
-      || normalizedName.startsWith('click_map') || normalizedName.startsWith('click_visit')) {
+    if (['map', 'map_external', 'directions', 'visit'].includes(ctaType)) {
+      return { method: 'track', name: 'FindLocation' };
+    }
+    if (contactChannel === 'LINE' || normalizedName.startsWith('click_line')) return { method: 'track', name: 'Lead' };
+    if (contactChannel === 'PHONE' || normalizedName.startsWith('click_call')) return { method: 'track', name: 'Contact' };
+    if (['BOOKING', 'FORM'].includes(contactChannel) || normalizedName.startsWith('click_booking') || normalizedName.startsWith('click_form')) {
+      return { method: 'track', name: 'Schedule' };
+    }
+    if (['MAP', 'VISIT'].includes(contactChannel) || normalizedName.startsWith('click_map') || normalizedName.startsWith('click_visit')) {
       return { method: 'track', name: 'FindLocation' };
     }
     return null;
@@ -534,12 +543,15 @@
     const ctaType = String(extra && extra.cta_type || payload && payload.cta_type || '').trim().toLowerCase();
     const contactChannel = String(payload && payload.contact_channel || '').trim().toUpperCase();
 
-    if (ctaType === 'line' || contactChannel === 'LINE' || normalizedName.startsWith('click_line')) {
+    if (ctaType === 'line') {
       return String(sendTo.line_click || '').trim();
     }
-    if (ctaType === 'call' || contactChannel === 'PHONE' || normalizedName.startsWith('click_call')) {
+    if (ctaType === 'call') {
       return String(sendTo.phone_click || '').trim();
     }
+    if (['map', 'map_external', 'directions', 'visit', 'booking', 'calendar_booking', 'form'].includes(ctaType)) return '';
+    if (contactChannel === 'LINE' || normalizedName.startsWith('click_line')) return String(sendTo.line_click || '').trim();
+    if (contactChannel === 'PHONE' || normalizedName.startsWith('click_call')) return String(sendTo.phone_click || '').trim();
     return '';
   }
 
@@ -624,11 +636,13 @@
 
     const eventName = String(options && options.eventName || '').trim();
     const payloadOptions = Object.assign({}, options || {});
+    const autoClassified = payloadOptions.__observeAutoClassified === true;
     if (!eventName) {
       return;
     }
 
     delete payloadOptions.eventName;
+    delete payloadOptions.__observeAutoClassified;
 
     element.dataset.observeBound = '1';
     element.addEventListener('click', (event) => {
@@ -641,9 +655,20 @@
         href: element.href || ''
       }, payloadOptions);
       const classified = classifyCta(element);
-      if (classified && classified.cta_type === 'line') {
-        payloadOptionsForClick.cta_type = 'line';
-        payloadOptionsForClick.href = classified.href;
+      payloadOptionsForClick.href = element.href || '';
+      if (classified) {
+        if (autoClassified || ['line', 'call', 'map', 'directions'].includes(classified.cta_type)
+          || (classified.cta_type === 'visit' && ['map', 'directions'].includes(payloadOptionsForClick.cta_type))) {
+          payloadOptionsForClick.cta_type = classified.cta_type;
+        }
+        if (autoClassified || !Object.prototype.hasOwnProperty.call(payloadOptions, 'store')) {
+          payloadOptionsForClick.store = classified.store;
+        }
+        if (autoClassified) payloadOptionsForClick.page_role = classified.page_role;
+      }
+      if (payloadOptionsForClick.cta_position === 'persistent_nav'
+        && payloadOptionsForClick.page_role === 'observe_geo_home') {
+        payloadOptionsForClick.page_role = inferReportedPageRole();
       }
       const href = String(element.href || '').trim();
       const target = String(element.target || '').trim().toLowerCase();
@@ -681,7 +706,8 @@
   }
 
   function normalizePath(pathname) {
-    return String(pathname || '').replace(/\/index\.html$/, '/');
+    const path = String(pathname || '').replace(/\/index\.html$/, '/');
+    return /\/[^/.]+$/.test(path) ? path + '/' : path;
   }
 
   function getUrlFromHref(href) {
@@ -714,6 +740,51 @@
     return '';
   }
 
+  // Keep the legacy inference above for existing event names. This value is
+  // reported separately and only names a store when the context is clear.
+  function inferReportedStore(element, url) {
+    const aliases = {
+      south: 'south', southstore: 'south', southstudio: 'south',
+      east: 'east', eastshop: 'east', eaststudio: 'east'
+    };
+    const normalizeStore = (value) => {
+      const key = String(value || '').trim().toLowerCase();
+      return Object.prototype.hasOwnProperty.call(aliases, key) ? aliases[key] : '';
+    };
+    const currentUrl = getUrlFromHref(window.location.href);
+    const isInternal = url && currentUrl && url.origin === currentUrl.origin;
+    const targetPath = normalizePath(url && url.pathname).toLowerCase();
+    if (isInternal) {
+      let values = url.searchParams.getAll('store');
+      if (targetPath === '/visit/') {
+        values = values.concat(url.searchParams.getAll('location')).filter((value) => value.trim());
+      }
+      if (values.length) {
+        const stores = values.map(normalizeStore);
+        return stores.every((store) => store && store === stores[0]) ? stores[0] : '';
+      }
+    }
+
+    const markedElement = element && typeof element.closest === 'function'
+      ? element.closest('[data-cta-store]')
+      : element;
+    const markedStore = markedElement && markedElement.dataset ? markedElement.dataset.ctaStore : undefined;
+    if (markedStore !== undefined) return normalizeStore(markedStore);
+
+    if (isInternal && ['/visit/', '/booking/'].includes(targetPath)) return '';
+    const closestStore = element && typeof element.closest === 'function' ? element.closest('[data-store]') : null;
+    const closestStoreValue = closestStore && closestStore.dataset ? closestStore.dataset.store : '';
+    if (closestStoreValue) return normalizeStore(closestStoreValue);
+    const bodyDataset = document.body ? document.body.dataset : {};
+    if (bodyDataset.store) return normalizeStore(bodyDataset.store);
+    const entryStore = normalizeStore(bodyDataset.entryVariant);
+    if (entryStore) return entryStore;
+    const currentPath = normalizePath(window.location.pathname).toLowerCase();
+    if (currentPath === '/south/') return 'south';
+    if (currentPath === '/east/') return 'east';
+    return '';
+  }
+
   function inferPageRoleFromLocation() {
     const bodyDataset = document.body ? document.body.dataset : {};
     const path = normalizePath(window.location.pathname).toLowerCase();
@@ -723,6 +794,7 @@
     if (path.includes('/south/pricing/')) return 'south_pricing';
     if (path.includes('/south/')) return 'south_location';
     if (path.includes('/east/')) return 'east_location';
+    if (path === '/comics/') return 'comics';
     if (path.includes('/services/')) return 'service_page';
     if (path.includes('/notes/') && !path.endsWith('/notes/')) return 'note_article';
     if (path.includes('/notes/')) return 'notes_index';
@@ -730,6 +802,17 @@
     if (path.includes('/faq/')) return 'faq';
     if (path.includes('/about/')) return 'about';
     return 'observe_geo_home';
+  }
+
+  function inferReportedPageRole() {
+    const bodyDataset = document.body ? document.body.dataset : {};
+    if (bodyDataset.pageRole) return bodyDataset.pageRole;
+    const path = normalizePath(window.location.pathname).toLowerCase();
+    if (path.includes('/south/pricing/')) return 'shared_pricing';
+    if (path.includes('/shorts/')) return 'social_shorts_entry';
+    if (path === '/privacy/') return 'privacy';
+    if (path === '/data-deletion/') return 'data_deletion';
+    return inferPageRoleFromLocation();
   }
 
   function classifyCta(element) {
@@ -775,9 +858,11 @@
       return null;
     }
 
-    const store = inferStoreFromElement(element, url);
-    const pageRole = inferPageRoleFromLocation();
-    const eventSuffix = store || pageRole || 'site';
+    const legacyStore = inferStoreFromElement(element, url);
+    const legacyPageRole = inferPageRoleFromLocation();
+    const store = inferReportedStore(element, url);
+    const pageRole = inferReportedPageRole();
+    const eventSuffix = legacyStore || legacyPageRole || 'site';
 
     return {
       eventName: `${eventPrefix}_${eventSuffix}`,
@@ -806,7 +891,7 @@
         return;
       }
 
-      bindTrackClick(anchor, classified);
+      bindTrackClick(anchor, Object.assign({}, classified, { __observeAutoClassified: true }));
     });
   }
 

@@ -184,7 +184,7 @@ const eastPageNode = fullNode(nodesByFile.get('east/index.html'), ids.east, 'Loc
 assert.equal(eastPageNode.mainEntityOfPage, 'https://www.observe888.com/east/');
 assert.deepEqual(
   eastPageNode.hasOfferCatalog.itemListElement.map((offer) => offer.itemOffered.name),
-  ['結構調理', '傳統整復推拿', '傳統按摩放鬆']
+  ['結構調理', '傳統整復推拿', '肌筋膜放鬆']
 );
 const visitSource = documents.get('visit/index.html');
 for (const requiredValue of [
@@ -201,8 +201,8 @@ for (const requiredValue of [
   "name: '見觀結構-東區工作室'",
   "placeId: 'ChIJ8wyQnwl3bjQRso6Wcs4NP1g'",
   'query_place_id=ChIJ8wyQnwl3bjQRso6Wcs4NP1g',
-  'destination_place_id=ChIJ8wyQnwl3bjQRso6Wcs4NP1g',
-  "params.set('destination_place_id', destinationStore.placeId)"
+  'destination: store.addressQuery',
+  "params.set('destination_place_id', store.placeId)"
 ]) {
   assert.ok(locationWidget.includes(requiredValue), `location widget: missing ${requiredValue}`);
 }

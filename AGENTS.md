@@ -1,6 +1,6 @@
 # 官網 repo 工作路由
 
-本 repo 是公開的，`main` 的每個檔案都會直接出現在 `www.observe888.com/<路徑>`。**不要在這裡新增任何內部文件、紀錄、交接、草稿或 `.md` 說明。**
+本 repo 是公開的，推到 `main` 的檔案可從公開儲存庫取得，網站限制特定路徑也一樣。**不要在這裡新增任何內部文件、紀錄、交接、草稿或 `.md` 說明。**
 
 - 官網規則（上線方式、店點資料、公開文案、Google 商家、搜尋、追蹤、修改流程）：讀 `..\docs\website\WEBSITE_RULES_CURRENT.md`。
 - 官網的紀錄、參考、草稿與封存：放 `..\docs\website\` 底下的 `logs\`、`reference\`、`drafts\`、`archive\`。

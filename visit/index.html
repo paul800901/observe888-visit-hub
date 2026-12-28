@@ -5,465 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
   <title>到店導航與 Google Maps｜台南南區店與東區純預約工作室｜見觀結構</title>
-  <meta name="description" content="見觀結構到店導航。先選南區明興路門市或東區純預約工作室；未確認時段先用電話或 LINE，已確認再開 Google Maps。">
+  <meta name="description" content="見觀結構到店導航。南區店可先用 LINE 或電話問時間；東區工作室請先用 LINE 約好時間再前往。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="見觀結構">
   <meta property="og:title" content="到店導航與 Google Maps｜台南南區店與東區純預約工作室｜見觀結構">
-  <meta property="og:description" content="先選南區明興路門市或東區純預約工作室；未確認時段先用電話或 LINE，已確認再開 Google Maps。">
+  <meta property="og:description" content="見觀結構到店導航。南區店可先用 LINE 或電話問時間；東區工作室請先用 LINE 約好時間再前往。">
   <meta property="og:url" content="https://www.observe888.com/visit/">
   <meta property="og:image" content="https://www.observe888.com/assets/brand/observe888-logo-square-2026-06-26.png">
   <meta property="og:image:width" content="1254">
   <meta property="og:image:height" content="1254">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="到店導航與 Google Maps｜台南南區店與東區純預約工作室｜見觀結構">
-  <meta name="twitter:description" content="先選南區明興路門市或東區純預約工作室；未確認時段先用電話或 LINE，已確認再開 Google Maps。">
+  <meta name="twitter:description" content="見觀結構到店導航。南區店可先用 LINE 或電話問時間；東區工作室請先用 LINE 約好時間再前往。">
   <meta name="twitter:image" content="https://www.observe888.com/assets/brand/observe888-logo-square-2026-06-26.png">
   <link rel="canonical" href="https://www.observe888.com/visit/">
   <style>
-    :root {
-      color-scheme: light;
-      --bg: var(--paper-bg);
-      --paper: var(--surface);
-      --line: var(--border-soft);
-      --text: var(--wood);
-      --muted: var(--muted-copy);
-      --accent: var(--copper);
-      --forest: var(--wood);
-      --shadow: none;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: var(--paper-bg);
-    }
-
-    a {
-      color: inherit;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .hub-shell {
-      width: min(1240px, calc(100vw - 28px));
-      margin: 0 auto;
-      padding: 22px 0 56px;
-      display: grid;
-      gap: 18px;
-    }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-    }
-
-    .topbar-copy {
-      display: grid;
-      gap: 6px;
-    }
-
-    .hero-points {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .hero-point {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: rgba(161, 79, 42, 0.08);
-      color: #7e381d;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-point::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(161, 79, 42, 0.12);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(161, 79, 42, 0.1);
-      color: #7e381d;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(161, 79, 42, 0.12);
-    }
-
-    body[data-entry-variant="south"] .eyebrow {
-      background: rgba(46, 94, 75, 0.1);
-      color: var(--forest);
-    }
-
-    body[data-entry-variant="south"] .eyebrow::before {
-      background: var(--forest);
-      box-shadow: 0 0 0 4px rgba(46, 94, 75, 0.12);
-    }
-
-    body[data-entry-variant="south"] .hero-point {
-      background: rgba(46, 94, 75, 0.08);
-      color: var(--forest);
-    }
-
-    body[data-entry-variant="south"] .hero-point::before {
-      background: var(--forest);
-      box-shadow: 0 0 0 4px rgba(46, 94, 75, 0.12);
-    }
-
-    body[data-entry-variant="south"] .signal-label {
-      background: rgba(46, 94, 75, 0.1);
-      color: var(--forest);
-    }
-
-    h1 {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: clamp(28px, 4vw, 42px);
-      line-height: 1.2;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-subtitle {
-      margin: 0;
-      color: #7e381d;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.65;
-    }
-
-    .topbar-copy p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.75;
-      font-size: 14px;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    body[data-entry-mode="root"] .hero-points,
-    body[data-entry-mode="root"] #widgetMount,
-    body[data-entry-mode="root"] #firstVisitSection {
-      display: none;
-    }
-
-    body[data-entry-mode="store"] #whatWeDoSection {
-      display: none;
-    }
-
-    body[data-entry-mode="root"] .topbar {
-      align-items: flex-start;
-    }
-
-    .button[hidden] {
-      display: none;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0 18px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      box-shadow: 0 16px 28px rgba(126, 56, 29, 0.2);
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-
-    .button.is-forest {
-      background: var(--forest);
-      box-shadow: 0 16px 28px rgba(36, 72, 58, 0.22);
-    }
-
-    .button.is-ghost {
-      background: rgba(161, 79, 42, 0.08);
-      color: #7e381d;
-      box-shadow: none;
-    }
-
-    .widget-frame {
-      min-height: 420px;
-    }
-
-    .signal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .signal-card {
-      display: grid;
-      gap: 12px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-    }
-
-    .signal-label {
-      display: inline-flex;
-      width: fit-content;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: rgba(46, 94, 75, 0.1);
-      color: var(--forest);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-
-    .signal-card h2 {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 22px;
-      line-height: 1.35;
-      letter-spacing: 0.02em;
-    }
-
-    .first-visit {
-      display: grid;
-      gap: 16px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: var(--paper-bg);
-      box-shadow: var(--shadow);
-    }
-
-    .first-visit-copy {
-      display: grid;
-      gap: 8px;
-    }
-
-    .first-visit-copy h2 {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: clamp(24px, 3vw, 32px);
-      line-height: 1.3;
-      letter-spacing: 0.02em;
-    }
-
-    .first-visit-copy p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.85;
-    }
-
-    .first-visit-steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .first-visit-step {
-      display: grid;
-      gap: 8px;
-      padding: 18px;
-      border: 1px solid rgba(87, 63, 48, 0.1);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.72);
-    }
-
-    .first-visit-step strong {
-      color: #7e381d;
-      font-size: 15px;
-      line-height: 1.55;
-    }
-
-    .first-visit-step span {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.75;
-    }
-
-    .first-visit-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .signal-card p,
-    .signal-list {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.8;
-      font-size: 14px;
-    }
-
-    .signal-list {
-      padding-left: 1.2em;
-    }
-
-    .signal-list li + li {
-      margin-top: 8px;
-    }
-
-    .site-links {
-      display: grid;
-      gap: 12px;
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      background: var(--paper);
-      box-shadow: var(--shadow);
-    }
-
-    .site-links h2 {
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.4;
-    }
-
-    .site-link-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .site-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 0 14px;
-      border-radius: 999px;
-      background: rgba(87, 63, 48, 0.07);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .hub-shell { display: grid; gap: 18px; }
+    .visit-choice { padding: 24px; border: 1px solid var(--border-soft); border-radius: 8px; background: var(--surface-solid); }
+    .visit-intro { display: grid; gap: 8px; }
+    body[data-entry-variant="default"] #heroLead { display: none; }
+    .visit-intro h1, .visit-choice h2 { margin: 0; line-height: 1.3; }
+    .visit-intro h1 { font-size: clamp(28px, 4vw, 38px); }
+    .visit-intro p, .visit-choice p { margin: 0; font-size: 16px; line-height: 1.8; }
+    .visit-eyebrow { color: #7d3e20; font-size: 14px; font-weight: 700; }
+    .visit-store-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .visit-choice { display: grid; align-content: start; gap: 12px; }
+    .visit-choice h2 { font-size: 22px; }
+    .visit-choice-address { font-weight: 700; }
+    .visit-choice-link { width: fit-content; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border: 1px solid #7d3e20; border-radius: 999px; color: #653018; font-weight: 700; text-align: center; text-decoration: none; }
+    .visit-choice-link:focus-visible { outline: 3px solid #7d3e20; outline-offset: 3px; }
+    body[data-entry-mode="store"] #visitIntro, body[data-entry-mode="store"] .visit-store-choices { display: none; }
+    body:not([data-entry-mode="store"]) #firstVisitSection { display: none; }
+    #widgetMount { min-width: 0; }
     @media (max-width: 720px) {
-      .hub-shell {
-        width: min(100vw - 16px, 1240px);
-        padding: max(12px, env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom));
-      }
-
-      .topbar {
-        padding: 16px;
-        border-radius: 22px;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-
-      .topbar-copy {
-        gap: 8px;
-      }
-
-      .hero-points {
-        gap: 8px;
-      }
-
-      .hero-point {
-        font-size: 12px;
-      }
-
-      h1 {
-        font-size: clamp(24px, 8vw, 34px);
-      }
-
-      .topbar-copy p,
-      .hero-subtitle,
-      .button {
-        font-size: 16px;
-      }
-
-      .button {
-        width: 100%;
-        min-height: 50px;
-      }
-
-      .signal-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .first-visit {
-        padding: 18px;
-        border-radius: 22px;
-      }
-
-      .first-visit-copy h2 {
-        font-size: 22px;
-      }
-
-      .first-visit-steps {
-        grid-template-columns: 1fr;
-      }
-
-      .signal-card {
-        padding: 18px;
-        border-radius: 22px;
-      }
-
-      .signal-card h2 {
-        font-size: 20px;
-      }
+      .visit-choice { padding: 20px 16px; }
+      .visit-store-choices { grid-template-columns: 1fr; }
+      .visit-choice-link { width: 100%; }
     }
-    .visit-store-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
-    .visit-store-choices .signal-card { display: grid; gap: 12px; }
-    body[data-entry-mode="store"] .visit-store-choices { display: none; }
-    body[data-entry-mode="root"] #whatWeDoSection, body[data-entry-mode="root"] .topbar .cta-row { display: none; }
-    @media (max-width:720px) { .visit-store-choices { grid-template-columns: 1fr; } }
   </style>
-  <link rel="stylesheet" href="../observe888-design-system.css">
+  <link rel="stylesheet" href="/observe888-design-system.css?v=20261228">
 <script type="application/ld+json" id="observe888-local-business-jsonld">
 {
   "@context": "https://schema.org",
@@ -561,7 +144,7 @@
       "@id": "https://www.observe888.com/visit/#webpage",
       "url": "https://www.observe888.com/visit/",
       "name": "到店導航與 Google Maps｜台南南區店與東區純預約工作室｜見觀結構",
-      "description": "見觀結構到店導航。先選南區明興路門市或東區純預約工作室；未確認時段先用電話或 LINE，已確認再開 Google Maps。",
+      "description": "見觀結構到店導航。南區店可先用 LINE 或電話問時間；東區工作室請先用 LINE 約好時間再前往。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://www.observe888.com/#website"
@@ -594,102 +177,49 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../observe888-bottom-nav.css">
+  <link rel="stylesheet" href="/observe888-bottom-nav.css?v=20261228">
+  <meta property="og:image:alt" content="見觀結構品牌標誌">
+  <meta name="twitter:image:alt" content="見觀結構品牌標誌">
 </head>
 <body>
+  <header class="site-head">
+    <a class="site-brand" href="/"><img src="/assets/brand/observe888-logo-square-2026-06-26.png" width="50" height="50" alt="">見觀結構調理整復所</a>
+    <nav aria-label="主要導覽">
+      <a href="/about/">關於</a>
+      <a class="wide-link" aria-current="page" href="/visit/">店點</a>
+      <a class="wide-link" href="/south/pricing/">費用</a>
+      <a class="wide-link" href="/notes/">筆記</a>
+      <a href="/faq/">常見問題</a>
+      <a class="wide-link site-book" href="/booking/">預約</a>
+    </nav>
+  </header>
   <main id="widgetZone" class="site-shell hub-shell">
-    <nav class="topnav compact-topnav" aria-label="頁面導覽"><a class="back-link" href="../">回到首頁</a><a href="../south/pricing/">服務與費用</a></nav>
-    <section class="topbar">
-      <div class="topbar-copy">
-        <span id="heroEyebrow" class="eyebrow">到店導航</span>
-        <h1 id="heroTitle">南區與東區怎麼到</h1>
-        <p id="heroSubtitle" class="hero-subtitle">先看你怎麼卡住，再整理</p>
-        <p id="heroLead">南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。東區工作室位於新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。</p>
-        <div class="hero-points" aria-label="這頁可以做什麼">
-          <span id="heroPoint1" class="hero-point">身體結構觀察</span>
-          <span id="heroPoint2" class="hero-point">傳統整復推拿</span>
-          <span id="heroPoint3" class="hero-point">動作觀察</span>
-        </div>
-      </div>
-
-      <div class="cta-row">
-        <a id="heroPrimaryCta" class="cta button" href="#widgetMount">直接看導航</a>
-        <a id="heroSecondaryCta" class="cta button is-ghost" href="#whatWeDoSection">我們在做什麼</a>
-        <a id="heroTertiaryCta" class="cta button is-forest" href="https://line.me/ti/p/~@483yvmiw">先進官方 LINE</a>
-        <a id="heroQuaternaryCta" class="cta button is-ghost" href="https://line.me/ti/p/~@483yvmiw">LINE 確認時段</a>
-        <a id="heroQuinaryCta" class="cta button is-ghost" href="tel:0973728670">撥打 0973-728-670</a>
-      </div>
+    <section id="visitIntro" class="visit-intro" aria-labelledby="heroTitle">
+      <span class="visit-eyebrow">到店導航</span>
+      <h1 id="heroTitle">選擇到店地點</h1>
+      <p id="heroLead">請先選擇南區店或東區工作室。</p>
     </section>
-
-    <section class="visit-store-choices" aria-label="選擇到店地點">
-      <article class="signal-card"><h2>南區明興路門市</h2><p><strong>台南市南區明興路 673 號</strong></p><p>一樓店面，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。</p><a class="cta button is-forest" data-visit-store="south" href="?store=south">查看南區地址與導航</a></article>
-      <article class="signal-card"><h2>東區新樓街工作室</h2><p><strong>台南市東區新樓街 65 號 2F</strong></p><p>二樓工作室，採純預約制，請先用 LINE 約好時間再前往。沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。</p><a class="cta button is-ghost" data-visit-store="east" href="?store=east">查看東區地址與到店方式</a></article>
-    </section>
-
-    <div id="widgetMount" class="widget-frame"></div>
-
-    <section id="firstVisitSection" class="first-visit" aria-labelledby="firstVisitTitle">
-      <div class="first-visit-copy">
-        <span id="firstVisitLabel" class="signal-label">第一次來，先看這裡</span>
-        <h2 id="firstVisitTitle">先看哪一間離你近，再看入口、聯絡方式與導航方式。</h2>
-        <p id="firstVisitLead">如果你是第一次來，不用研究很多，先確認分店、入口和聯絡方式就夠了。</p>
-      </div>
-
-      <div class="first-visit-steps">
-        <article class="first-visit-step">
-          <strong id="firstVisitStep1Title">先選最近的店</strong>
-          <span id="firstVisitStep1Body">南區店和東區工作室（純預約）都能安排，先選離你近、聯絡最順的地點。</span>
-        </article>
-
-        <article class="first-visit-step">
-          <strong id="firstVisitStep2Title">再看入口資訊</strong>
-          <span id="firstVisitStep2Body">第一次來不必硬記地址，先對一下門口、路口和門牌資訊，出發時比較安心。</span>
-        </article>
-
-        <article class="first-visit-step">
-          <strong id="firstVisitStep3Title">最後決定怎麼預約</strong>
-          <span id="firstVisitStep3Body">你可以先進官方 LINE，也可以用電話確認，找到最適合自己的節奏。</span>
-        </article>
-      </div>
-
-      <div class="first-visit-actions">
-        <a id="firstVisitPrimaryAction" class="cta button" href="#widgetMount">看雙店導航</a>
-        <a id="firstVisitSecondaryAction" class="cta button is-ghost" href="https://line.me/ti/p/~@483yvmiw">先進官方 LINE</a>
-      </div>
-    </section>
-
-    <section id="whatWeDoSection" class="signal-grid" aria-label="見觀快速說明">
-      <article class="signal-card">
-        <span class="signal-label">我們在做什麼</span>
-        <h2>以先看你怎麼卡住，再整理為核心。</h2>
-        <p>見觀結構協助把常見卻說不太清楚的身體感受，連同姿勢、承重、張力與生活負荷一起整理。你不用先懂很多術語，先知道服務方式，再決定要去哪一間就夠了。</p>
+    <section id="whatWeDoSection" class="visit-store-choices" aria-label="選擇到店地點">
+      <article class="visit-choice">
+        <h2>南區店</h2>
+        <p class="visit-choice-address">台南市南區明興路 673 號一樓</p>
+        <p>人在店內時可現場安排，出發前可先用 LINE 或電話問時間。</p>
+        <a class="visit-choice-link" data-visit-store="south" href="/south/">查看南區到店方式</a>
+        <noscript><a class="visit-choice-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8D%97%E5%8D%80%E6%98%8E%E8%88%88%E8%B7%AF673%E8%99%9F">開啟南區 Google 地圖</a></noscript>
       </article>
-
-      <article class="signal-card">
-        <span class="signal-label">怎麼選哪一間</span>
-        <h2>兩間都能到店，先選離你近、聯絡方便的一間。</h2>
-        <ol class="signal-list">
-          <li>南區店有明興路地址、電話與 Google Maps 導航。</li>
-          <li>東區工作室（純預約）在新樓街 65 號二樓，請先用 LINE 約好時間再前往；沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。</li>
-          <li>選好分店後，再進單店頁看導航、電話與官方 LINE 入口。</li>
-        </ol>
+      <article class="visit-choice">
+        <h2>東區工作室</h2>
+        <p class="visit-choice-address">台南市東區新樓街 65 號二樓</p>
+        <p>採純預約制，請先用 LINE 約好時間再前往。沒有現場櫃檯，未預約無法入內；到場後由我引導上樓。</p>
+        <a class="visit-choice-link" data-visit-store="east" href="/east/">查看東區到店方式</a>
+        <noscript><a class="visit-choice-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A6%8B%E8%A7%80%E7%B5%90%E6%A7%8B-%E6%9D%B1%E5%8D%80%E5%B7%A5%E4%BD%9C%E5%AE%A4&amp;query_place_id=ChIJ8wyQnwl3bjQRso6Wcs4NP1g">開啟東區 Google 地圖</a></noscript>
       </article>
     </section>
-
-    <section class="site-links" aria-labelledby="siteLinksTitle">
-      <h2 id="siteLinksTitle">先閱讀服務方式與身體觀察筆記</h2>
-      <div class="site-link-row">
-        <a class="site-link" href="../about/">認識見觀結構</a>
-        <a class="site-link" href="../notes/">身體觀察筆記</a>
-        <a id="visitSharedLineCta" class="site-link" href="https://line.me/ti/p/~@483yvmiw">官方 LINE 入口</a>
-        <a class="site-link" href="../south/pricing/">服務與費用</a>
-        <a class="site-link" href="../east/">東區工作室（純預約）</a>
-      </div>
-    </section>
+    <div id="firstVisitSection"><div id="widgetMount" aria-live="polite">正在載入到店資訊。</div></div>
   </main>
 
-  <script src="../observe888-tracking-config.js"></script>
-  <script src="../observe888-tracking.js?v=20261205-line1"></script>
+  <script src="/observe888-tracking-config.js"></script>
+  <script src="/observe888-tracking.js?v=20261228"></script>
   <script>
     const storeAliases = {
       east: 'east',
@@ -699,550 +229,146 @@
       northstore: 'north-retired',
       south: 'south',
       southstore: 'south',
-      southstudio: 'south',
-      studio: 'south'
+      southstudio: 'south'
     };
     const officialLineUrl = 'https://line.me/ti/p/~@483yvmiw';
+    const southLineUrl = 'https://line.me/R/oaMessage/%40483yvmiw/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%8F%B0%E5%8D%97%E5%8D%97%E5%8D%80%E8%BF%91%E6%9C%9F%E5%8F%AF%E4%BB%A5%E9%A0%90%E7%B4%84%E7%9A%84%E6%99%82%E6%AE%B5%E3%80%82';
     const eastLineUrl = 'https://line.me/R/oaMessage/%40483yvmiw/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A9%A2%E5%95%8F%E5%8F%B0%E5%8D%97%E6%9D%B1%E5%8D%80%E5%B7%A5%E4%BD%9C%E5%AE%A4%E8%BF%91%E6%9C%9F%E5%8F%AF%E4%BB%A5%E9%A0%90%E7%B4%84%E7%9A%84%E6%99%82%E6%AE%B5%E3%80%82';
 
     function resolveEntryVariant() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const rawValue = String(params.get('store') || params.get('location') || '').trim().toLowerCase();
-        return storeAliases[rawValue] || 'default';
-      } catch {
-        return 'default';
+      const params = new URLSearchParams(window.location.search);
+      const values = params.getAll('store').concat(params.getAll('location'))
+        .map((value) => value.trim().toLowerCase()).filter(Boolean);
+      const resolved = new Set();
+      for (const value of values) {
+        if (!Object.prototype.hasOwnProperty.call(storeAliases, value)) return 'default';
+        resolved.add(storeAliases[value]);
       }
+      return resolved.size === 1 ? resolved.values().next().value : 'default';
     }
 
     function buildStoreUrl(storeKey) {
       const url = new URL(window.location.href);
+      url.searchParams.delete('store');
       url.searchParams.delete('location');
       url.searchParams.set('store', storeKey);
       url.hash = '';
-      return `${url.pathname}${url.search}`;
-    }
-
-    document.querySelectorAll('[data-visit-store]').forEach((link) => {
-      link.href = buildStoreUrl(link.dataset.visitStore);
-    });
-
-    function buildOfficialLineUrl() {
-      return officialLineUrl;
+      return url.pathname + url.search;
     }
 
     function buildStoreLineUrl(storeKey) {
-      return storeKey === 'east' ? eastLineUrl : officialLineUrl;
-    }
-
-    function applyLink(anchor, config) {
-      if (!anchor || !config) {
-        return;
-      }
-
-      anchor.textContent = config.label;
-      anchor.href = config.href;
-
-      if (config.target) {
-        anchor.target = config.target;
-      } else {
-        anchor.removeAttribute('target');
-      }
-
-      if (config.rel) {
-        anchor.rel = config.rel;
-      } else {
-        anchor.removeAttribute('rel');
-      }
-    }
-
-    function applyButtonTone(anchor, tone) {
-      if (!anchor) {
-        return;
-      }
-
-      anchor.classList.remove('is-forest', 'is-ghost');
-
-      if (tone === 'forest') {
-        anchor.classList.add('is-forest');
-      } else if (tone === 'ghost') {
-        anchor.classList.add('is-ghost');
-      }
-    }
-
-    function bindTrackedClick(anchor, options) {
-      const tracker = window.Observe888Tracker;
-      if (!anchor || !tracker || typeof tracker.bindTrackClick !== 'function') {
-        return;
-      }
-
-      tracker.bindTrackClick(anchor, options);
-    }
-
-    function trackVariantPageView(variantKey) {
-      const tracker = window.Observe888Tracker;
-      if (!tracker || typeof tracker.trackPageView !== 'function') {
-        return;
-      }
-
-      if (variantKey === 'north-retired') {
-        tracker.trackPageView('page_view_north_retired', { store: 'north_retired', page_role: 'retired_location_entry' });
-        return;
-      }
-
-      if (variantKey === 'east') {
-        tracker.trackPageView('page_view_east', { store: 'east', page_role: 'east_entry' });
-        return;
-      }
-
-      if (variantKey === 'south') {
-        tracker.trackPageView('page_view_south', { store: 'south', page_role: 'south_entry' });
-        return;
-      }
-
-      tracker.trackPageView('page_view_home', { store: '', page_role: 'home' });
-    }
-
-    function bindDecisionCtaTracking(variantKey) {
-      if (variantKey === 'north-retired') {
-        bindTrackedClick(document.querySelector('#heroPrimaryCta'), {
-          eventName: 'click_visit_store_south',
-          store: 'south',
-          page_role: 'retired_location_entry',
-          cta_type: 'store_entry',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#heroSecondaryCta'), {
-          eventName: 'click_visit_store_east',
-          store: 'east',
-          page_role: 'retired_location_entry',
-          cta_type: 'store_entry',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#firstVisitPrimaryAction'), {
-          eventName: 'click_visit_store_south',
-          store: 'south',
-          page_role: 'retired_location_entry',
-          cta_type: 'store_entry',
-          cta_position: 'first_visit'
-        });
-        return;
-      }
-
-      if (variantKey === 'east') {
-        bindTrackedClick(document.querySelector('#heroSecondaryCta'), {
-          eventName: 'click_visit_locator_east',
-          store: 'east',
-          page_role: 'east_entry',
-          cta_type: 'locator_anchor',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#heroTertiaryCta'), {
-          eventName: 'click_visit_first_visit_east',
-          store: 'east',
-          page_role: 'east_entry',
-          cta_type: 'section_anchor',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#heroQuaternaryCta'), {
-          eventName: 'click_pricing_east',
-          store: 'east',
-          page_role: 'east_entry',
-          cta_type: 'pricing',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#firstVisitPrimaryAction'), {
-          eventName: 'click_visit_locator_east',
-          store: 'east',
-          page_role: 'east_entry',
-          cta_type: 'locator_anchor',
-          cta_position: 'first_visit'
-        });
-        return;
-      }
-
-      if (variantKey === 'south') {
-        bindTrackedClick(document.querySelector('#heroTertiaryCta'), {
-          eventName: 'click_visit_locator_south',
-          store: 'south',
-          page_role: 'south_entry',
-          cta_type: 'locator_anchor',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#heroQuaternaryCta'), {
-          eventName: 'click_pricing_south',
-          store: 'south',
-          page_role: 'south_entry',
-          cta_type: 'pricing',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#firstVisitPrimaryAction'), {
-          eventName: 'click_visit_locator_south',
-          store: 'south',
-          page_role: 'south_entry',
-          cta_type: 'locator_anchor',
-          cta_position: 'first_visit'
-        });
-        return;
-      }
-
-      bindTrackedClick(document.querySelector('#heroPrimaryCta'), {
-        eventName: 'click_visit_store_south',
-        store: 'south',
-        page_role: 'home',
-        cta_type: 'store_entry',
-        cta_position: 'hero'
-      });
-      bindTrackedClick(document.querySelector('#heroSecondaryCta'), {
-        eventName: 'click_visit_store_east',
-        store: 'east',
-        page_role: 'home',
-        cta_type: 'store_entry',
-        cta_position: 'hero'
-      });
-    }
-
-    function bindVariantTracking(variantKey) {
-      const sharedHomeBooking = {
-        eventName: 'click_booking_visit_home',
-        store: '',
-        page_role: 'home',
-        cta_type: 'booking'
-      };
-
-      trackVariantPageView(variantKey);
-      bindDecisionCtaTracking(variantKey);
-
-      if (variantKey === 'north-retired') {
-        bindTrackedClick(document.querySelector('#heroTertiaryCta'), {
-          eventName: 'click_booking_north_retired',
-          store: 'north_retired',
-          page_role: 'retired_location_entry',
-          cta_type: 'booking',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#heroQuaternaryCta'), {
-          eventName: 'click_call_north_retired',
-          store: 'north_retired',
-          page_role: 'retired_location_entry',
-          cta_type: 'call',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#firstVisitSecondaryAction'), {
-          eventName: 'click_booking_north_retired',
-          store: 'north_retired',
-          page_role: 'retired_location_entry',
-          cta_type: 'booking',
-          cta_position: 'first_visit'
-        });
-        return;
-      }
-
-      if (variantKey === 'east') {
-        bindTrackedClick(document.querySelector('#heroPrimaryCta'), {
-          eventName: 'click_booking_east',
-          store: 'east',
-          page_role: 'east_entry',
-          cta_type: 'booking',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#firstVisitSecondaryAction'), {
-          eventName: 'click_booking_east',
-          store: 'east',
-          page_role: 'east_entry',
-          cta_type: 'booking',
-          cta_position: 'first_visit'
-        });
-        return;
-      }
-
-      if (variantKey === 'south') {
-        bindTrackedClick(document.querySelector('#heroPrimaryCta'), {
-          eventName: 'click_call_south',
-          store: 'south',
-          page_role: 'south_entry',
-          cta_type: 'call',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#heroSecondaryCta'), {
-          eventName: 'click_booking_south',
-          store: 'south',
-          page_role: 'south_entry',
-          cta_type: 'booking',
-          cta_position: 'hero'
-        });
-        bindTrackedClick(document.querySelector('#firstVisitSecondaryAction'), {
-          eventName: 'click_call_south',
-          store: 'south',
-          page_role: 'south_entry',
-          cta_type: 'call',
-          cta_position: 'first_visit'
-        });
-        return;
-      }
-
-      bindTrackedClick(document.querySelector('#heroTertiaryCta'), Object.assign({ cta_position: 'hero' }, sharedHomeBooking));
-      bindTrackedClick(document.querySelector('#heroQuaternaryCta'), {
-        eventName: 'click_call_south',
-        store: 'south',
-        page_role: 'home',
-        cta_type: 'call',
-        cta_position: 'hero'
-      });
-      bindTrackedClick(document.querySelector('#heroQuinaryCta'), {
-        eventName: 'click_call_south',
-        store: 'south',
-        page_role: 'home',
-        cta_type: 'call',
-        cta_position: 'hero'
-      });
-      bindTrackedClick(document.querySelector('#firstVisitSecondaryAction'), Object.assign({ cta_position: 'first_visit' }, sharedHomeBooking));
-    }
-
-    function applyHeroCtas(configs) {
-      const anchors = [
-        document.querySelector('#heroPrimaryCta'),
-        document.querySelector('#heroSecondaryCta'),
-        document.querySelector('#heroTertiaryCta'),
-        document.querySelector('#heroQuaternaryCta'),
-        document.querySelector('#heroQuinaryCta')
-      ];
-      const row = document.querySelector('.cta-row');
-
-      anchors.forEach((anchor, index) => {
-        const config = configs[index];
-        if (!anchor) {
-          return;
-        }
-
-        if (!config) {
-          anchor.hidden = true;
-          anchor.removeAttribute('href');
-          anchor.removeAttribute('target');
-          anchor.removeAttribute('rel');
-          anchor.textContent = '';
-          applyButtonTone(anchor, 'accent');
-          return;
-        }
-
-        anchor.hidden = false;
-        applyLink(anchor, config);
-        applyButtonTone(anchor, config.tone || 'accent');
-      });
-
-      if (row) {
-        row.hidden = !configs.length;
-      }
+      return storeKey === 'east' ? eastLineUrl : storeKey === 'south' ? southLineUrl : officialLineUrl;
     }
 
     const entryVariants = {
       default: {
         mode: 'root',
-        pageTitle: '見觀結構｜身體結構觀察與傳統整復推拿',
-        pageDescription: '見觀結構提供身體結構觀察、傳統整復推拿、動作觀察，協助把身體感受、張力變化與生活負荷整理成更清楚的觀察方向。',
-        hero: {
-          eyebrow: '到店導航',
-          title: '南區與東區怎麼到',
-          subtitle: '先看你怎麼卡住，再整理',
-          lead: '南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。東區工作室位於新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。',
-          points: ['身體結構觀察', '傳統整復推拿', '動作觀察'],
-          ctas: [
-            { label: '南區店入口', href: buildStoreUrl('south'), tone: 'forest' },
-            { label: '東區工作室（純預約）入口', href: buildStoreUrl('east'), tone: 'accent' },
-            { label: '先進官方 LINE', href: buildOfficialLineUrl(), tone: 'forest' },
-            { label: '撥打 0973-728-670', href: 'tel:0973728670', tone: 'ghost' }
-          ]
-        },
-        firstVisit: {
-          label: '第一次來，先看這裡',
-          title: '先看哪一間離你近，再看入口、聯絡方式與導航方式。',
-          lead: '如果你是第一次來，不用研究很多，先確認分店、入口和聯絡方式就夠了。',
-          steps: [
-            { title: '先選最近的地點', body: '南區店和東區工作室（純預約）都能安排，先選離你近、聯絡最順的地點。' },
-            { title: '再看入口資訊', body: '第一次來不必硬記地址，先對一下門口、路口和門牌資訊，出發時比較安心。' },
-            { title: '最後決定怎麼預約', body: '你可以先進官方 LINE，也可以用電話確認，找到最適合自己的節奏。' }
-          ],
-          actions: [
-            { label: '看雙店導航', href: '#widgetMount' },
-            { label: '先進官方 LINE', href: buildOfficialLineUrl() }
-          ]
-        }
+        pageTitle: '到店導航｜南區店與東區工作室｜見觀結構',
+        description: '選擇南區店或東區工作室，查看地址與到店方式。東區請先用 LINE 約好時間再前往。',
+        title: '選擇到店地點',
+        lead: '請先選擇南區店或東區工作室。'
       },
       'north-retired': {
-        mode: 'store',
-        pageTitle: '見觀舊店點已永久歇業｜請改選目前店點',
-        pageDescription: '你開啟的是見觀已永久歇業的舊店點連結。請勿前往舊址，改選南區店或東區工作室（純預約），並以目前官網、電話或官方 LINE 資料為準。',
-        hero: {
-          eyebrow: '見觀舊店點連結',
-          title: '這個舊店點已永久歇業，請不要再前往原址。',
-          subtitle: '目前請改選南區店或東區工作室（純預約）',
-          lead: '如果你是從舊 Google 地圖、舊搜尋摘要或舊連結進來，請以目前官網資料為準。南區店是主要公開到店點；東區工作室採純預約，先確認時段再前往。',
-          points: ['舊址已停止服務', '南區店為主要公開到店點', '東區工作室先確認時段'],
-          ctas: [
-            { label: '改看南區店入口', href: buildStoreUrl('south'), tone: 'forest' },
-            { label: '改看東區工作室（純預約）', href: buildStoreUrl('east'), tone: 'accent' },
-            { label: '先進官方 LINE', href: buildOfficialLineUrl(), tone: 'forest' },
-            { label: '撥打目前聯絡電話', href: 'tel:0973728670', tone: 'ghost' }
-          ]
-        },
-        firstVisit: {
-          label: '從舊連結來，先看這裡',
-          title: '不要前往舊址，先改選目前可聯絡的地點。',
-          lead: 'Google Maps 上的舊店點保留歷史評論並標示永久歇業；目前到店與預約資料請以本頁列出的南區店、東區工作室和官方 LINE 為準。',
-          steps: [
-            { title: '停止使用舊地址', body: '舊店點已永久歇業，不再提供到店服務，也不要依舊營業時間前往。' },
-            { title: '改選目前店點', body: '南區店有公開地址與 Google Maps；東區工作室為純預約，先聯絡確認時段。' },
-            { title: '核對目前聯絡方式', body: '目前公開電話為 0973-728-670，也可先進官方 LINE 留下需求與方便時段。' }
-          ],
-          actions: [
-            { label: '改看南區店入口', href: buildStoreUrl('south') },
-            { label: '先進官方 LINE', href: buildOfficialLineUrl() }
-          ]
-        }
-      },
-      east: {
-        mode: 'store',
-        pageTitle: '見觀東區工作室（純預約）入口 | 見觀結構',
-        pageDescription: '東區工作室（純預約）入口頁。地址在台南市東區新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。沒有現場櫃檯，未預約無法入內。',
-        hero: {
-          eyebrow: '見觀東區工作室（純預約）入口',
-          title: '東區二樓工作室（純預約），地址在新樓街65號，先確認時段再前往。',
-          subtitle: '台南市東區新樓街 65 號二樓，採純預約制（沒有現場櫃檯）',
-          lead: '東區工作室位於台南市東區新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。東區沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。',
-          points: ['二樓工作室', '新樓街65號', '先確認時段'],
-          ctas: [
-            { label: '用 LINE 問東區時段', href: buildStoreLineUrl('east'), tone: 'forest' },
-            { label: '已確認東區時段，再看入口', href: '#widgetMount', tone: 'accent' },
-            { label: '第一次來先看這裡', href: '#firstVisitSection', tone: 'ghost' },
-            { label: '服務與費用', href: '../south/pricing/#pricing', tone: 'ghost' }
-          ]
-        },
-        firstVisit: {
-          label: '第一次來，先看東區',
-          title: '東區是二樓預約制工作室，請先確認時段。',
-          lead: '東區是純預約制工作室，只有已確認時段會開放。可以先用 LINE 或電話直接問時間，確認後再前往新樓街65號。',
-          steps: [
-            { title: '說清楚哪裡不對勁', body: '不用醫學詞彙，就說哪裡痠、緊、卡、怪，你的主觀感受最有參考價值。' },
-            { title: '沒有現場櫃檯，未預約無法入內', body: '東區工作室位於台南市東區新樓街 65 號二樓，請先用 LINE 約好時間再前往，到場後由我引導上樓。' },
-            { title: '帶幾個方向回去', body: '結束後補上活動或整理方向，讓你知道這次做完之後怎麼延續。' }
-          ],
-          actions: [
-            { label: '看東區工作室（純預約）說明', href: '#widgetMount' },
-            { label: '用 LINE 問東區時段', href: buildStoreLineUrl('east') }
-          ]
-        }
+        mode: 'root',
+        pageTitle: '北區舊店已停業｜請選擇到店地點｜見觀結構',
+        description: '北區舊店已永久停業，請改選南區店或東區工作室。',
+        title: '這個舊店點已永久歇業，請不要再前往原址。',
+        lead: '請改選南區店或東區工作室。東區採純預約制，請先用 LINE 約好時間再前往。'
       },
       south: {
         mode: 'store',
-        pageTitle: '見觀南區店入口 | 見觀結構調理整復所',
-        pageDescription: '南區店入口頁。南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間；再看路口、聯絡與 Google Maps。',
-        hero: {
-          eyebrow: '見觀南區店入口',
-          title: '南區店怎麼到',
-          subtitle: '明興路 673 號一樓店面，人在店內時可現場安排',
-          lead: '南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。東區工作室位於新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。',
-          points: ['南區主要服務據點', '人在店內可現場安排', '明興路 673 號'],
-          ctas: [
-            { label: '撥打 0973-728-670 確認時段', href: 'tel:0973728670', tone: 'forest' },
-            { label: '先進官方 LINE', href: buildOfficialLineUrl(), tone: 'accent' },
-            { label: '查看南區 Google Maps', href: '#widgetMount', tone: 'ghost' },
-            { label: '服務與費用', href: '../south/pricing/', tone: 'ghost' }
-          ]
-        },
-        firstVisit: {
-          label: '第一次來，先看南區',
-          title: '先確認時段，來了一樣說哪裡不舒服就好。',
-          lead: '南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。東區工作室位於新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。沒有現場櫃檯，未預約無法入內（到場後由我引導上樓）。',
-          steps: [
-            { title: '先確認有位子', body: '出發前先用電話或 LINE 確認時段，省去臨時等候的情況。' },
-            { title: '不用先懂問題', body: '你只要說哪裡不舒服就夠了，不需要準備專業說法，接下來依現場狀態整理。' },
-            { title: '帶回幾個延續方向', body: '調整完會補幾個簡單的活動方向，讓你知道回去之後怎麼繼續。' }
-          ],
-          actions: [
-            { label: '查看南區入口', href: '#widgetMount' },
-            { label: '撥打 0973-728-670 確認時段', href: 'tel:0973728670' }
-          ]
-        }
+        pageTitle: '南區店到店導航｜見觀結構',
+        description: '南區店在明興路 673 號一樓，人在店內時可現場安排，出發前可先用 LINE 或電話問時間。'
+      },
+      east: {
+        mode: 'store',
+        pageTitle: '東區工作室到店導航｜見觀結構',
+        description: '東區工作室位於新樓街 65 號二樓，採純預約制，請先用 LINE 約好時間再前往。'
       }
     };
-
-    function applyEntryVariant() {
-      const variantKey = resolveEntryVariant();
-      const variant = entryVariants[variantKey] || entryVariants.default;
-      const descriptionMeta = document.querySelector('meta[name="description"]');
-
-      document.body.dataset.entryMode = variant.mode;
-      document.body.dataset.entryVariant = variantKey;
-
-      document.title = variant.pageTitle;
-      if (descriptionMeta) {
-        descriptionMeta.setAttribute('content', variant.pageDescription);
-      }
-
-      document.querySelector('#heroEyebrow').textContent = variant.hero.eyebrow;
-      document.querySelector('#heroTitle').textContent = variant.hero.title;
-      document.querySelector('#heroSubtitle').textContent = variant.hero.subtitle;
-      document.querySelector('#heroLead').textContent = variant.hero.lead;
-      document.querySelector('#heroPoint1').textContent = variant.hero.points[0];
-      document.querySelector('#heroPoint2').textContent = variant.hero.points[1];
-      document.querySelector('#heroPoint3').textContent = variant.hero.points[2];
-      applyHeroCtas(variant.hero.ctas);
-
-      document.querySelector('#firstVisitLabel').textContent = variant.firstVisit.label;
-      document.querySelector('#firstVisitTitle').textContent = variant.firstVisit.title;
-      document.querySelector('#firstVisitLead').textContent = variant.firstVisit.lead;
-      document.querySelector('#firstVisitStep1Title').textContent = variant.firstVisit.steps[0].title;
-      document.querySelector('#firstVisitStep1Body').textContent = variant.firstVisit.steps[0].body;
-      document.querySelector('#firstVisitStep2Title').textContent = variant.firstVisit.steps[1].title;
-      document.querySelector('#firstVisitStep2Body').textContent = variant.firstVisit.steps[1].body;
-      document.querySelector('#firstVisitStep3Title').textContent = variant.firstVisit.steps[2].title;
-      document.querySelector('#firstVisitStep3Body').textContent = variant.firstVisit.steps[2].body;
-      applyLink(document.querySelector('#firstVisitPrimaryAction'), variant.firstVisit.actions[0]);
-      applyLink(document.querySelector('#firstVisitSecondaryAction'), variant.firstVisit.actions[1]);
-      const sharedLineCta = document.querySelector('#visitSharedLineCta');
-      if (sharedLineCta) {
-        sharedLineCta.href = variantKey === 'east' ? eastLineUrl : officialLineUrl;
-        sharedLineCta.textContent = variantKey === 'east' ? '用 LINE 問東區時段' : '官方 LINE 入口';
-      }
-      bindVariantTracking(variantKey);
+    const entryKey = resolveEntryVariant();
+    const entry = entryVariants[entryKey];
+    document.body.dataset.entryMode = entry.mode;
+    document.body.dataset.entryVariant = entryKey;
+    document.title = entry.pageTitle;
+    document.querySelector('meta[name="description"]').setAttribute('content', entry.description);
+    if (entry.mode === 'root') {
+      document.querySelector('#heroTitle').textContent = entry.title;
+      document.querySelector('#heroLead').textContent = entry.lead;
     }
 
-    applyEntryVariant();
+    const tracker = window.Observe888Tracker;
+    if (tracker && typeof tracker.trackPageView === 'function') {
+      if (entryKey === 'north-retired') {
+        tracker.trackPageView('page_view_north_retired', { store: 'north_retired', page_role: 'retired_location_entry' });
+      } else if (entryKey === 'east') {
+        tracker.trackPageView('page_view_east', { store: 'east', page_role: 'east_entry' });
+      } else if (entryKey === 'south') {
+        tracker.trackPageView('page_view_south', { store: 'south', page_role: 'south_entry' });
+      } else {
+        tracker.trackPageView('page_view_home', { store: '', page_role: 'home' });
+      }
+    }
+    document.querySelectorAll('[data-visit-store]').forEach((link) => {
+      const storeKey = link.dataset.visitStore;
+      link.href = buildStoreUrl(storeKey);
+      if (tracker && typeof tracker.bindTrackClick === 'function') {
+        tracker.bindTrackClick(link, {
+          eventName: 'click_visit_store_' + storeKey,
+          store: storeKey,
+          page_role: entryKey === 'north-retired' ? 'retired_location_entry' : 'home',
+          cta_type: 'store_entry',
+          cta_position: 'store_choice'
+        });
+      }
+    });
 
     async function mountWidget() {
       const mount = document.querySelector('#widgetMount');
-      const widgetUrl = new URL('../observe888-location-widget-snippet.html', window.location.href);
+      const widgetUrl = new URL('/observe888-location-widget-snippet.html', window.location.origin);
       const buildStamp = Date.parse(document.lastModified || '');
-
-      if (!Number.isNaN(buildStamp)) {
-        widgetUrl.searchParams.set('v', String(buildStamp));
-      }
-
+      if (!Number.isNaN(buildStamp)) widgetUrl.searchParams.set('v', String(buildStamp));
       const response = await fetch(widgetUrl);
-      if (!response.ok) {
-        throw new Error(`載入導航元件失敗：${response.status}`);
-      }
-
+      if (!response.ok) throw new Error('無法載入到店資訊');
       mount.innerHTML = await response.text();
-
-      const scripts = Array.from(mount.querySelectorAll('script'));
-      for (const oldScript of scripts) {
+      for (const oldScript of mount.querySelectorAll('script')) {
         const newScript = document.createElement('script');
-        for (const attribute of oldScript.attributes) {
-          newScript.setAttribute(attribute.name, attribute.value);
-        }
+        for (const attribute of oldScript.attributes) newScript.setAttribute(attribute.name, attribute.value);
         newScript.textContent = oldScript.textContent;
         oldScript.replaceWith(newScript);
       }
     }
 
-    if (document.body.dataset.entryMode === 'store') {
-      mountWidget().catch((error) => {
-        const mount = document.querySelector('#widgetMount');
-        mount.innerHTML = `<p style="margin:0;padding:20px;border-radius:18px;background:rgba(161,79,42,0.08);color:#7e381d;line-height:1.8;">${String(error.message || error)}</p>`;
-      });
+    function showWidgetFallback() {
+      const mount = document.querySelector('#widgetMount');
+      const box = document.createElement('section');
+      box.className = 'visit-intro';
+      const title = document.createElement('h1');
+      title.textContent = entryKey === 'east' ? '東區工作室到店資訊' : '南區店到店資訊';
+      const message = document.createElement('p');
+      message.textContent = '到店資訊暫時無法載入，請到店點頁查看地址與地圖。';
+      const link = document.createElement('a');
+      link.className = 'visit-choice-link';
+      const fallbackUrl = new URL(window.location.href);
+      fallbackUrl.pathname = entryKey === 'east' ? '/east/' : '/south/';
+      fallbackUrl.searchParams.delete('store');
+      fallbackUrl.searchParams.delete('location');
+      fallbackUrl.hash = '';
+      link.href = fallbackUrl.pathname + fallbackUrl.search;
+      link.textContent = entryKey === 'east' ? '查看東區工作室' : '查看南區店';
+      const line = document.createElement('a');
+      line.className = 'visit-choice-link';
+      line.href = buildStoreLineUrl(entryKey);
+      line.textContent = entryKey === 'east' ? '用 LINE 問東區時段' : '用 LINE 問南區時段';
+      if (tracker && typeof tracker.bindTrackClick === 'function') {
+        tracker.bindTrackClick(line, { eventName: 'click_line_' + entryKey, store: entryKey, page_role: 'locator_widget', cta_type: 'line' });
+      }
+      box.append(title, message, link, line);
+      mount.replaceChildren(box);
     }
+
+    if (entry.mode === 'store') mountWidget().catch(showWidgetFallback);
   </script>
-  <script src="../observe888-bottom-nav.js"></script>
+  <script src="/observe888-bottom-nav.js?v=20261228"></script>
 </body>
 </html>
