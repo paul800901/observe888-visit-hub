@@ -21,7 +21,8 @@
     .observe-locator__planner-content input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #8d7d70; border-radius: 8px; background: #fff; color: #211915; font: inherit; }
     .observe-locator__planner-content p, .observe-locator__hint { margin: 0; font-size: 14px; line-height: 1.7; }
     .observe-locator__route { width: fit-content; }
-    .observe-locator__other { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; color: #653018; font-weight: 700; }
+    .observe-locator__links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+    .observe-locator__links a { min-height: 44px; display: inline-flex; align-items: center; color: #653018; font-weight: 700; }
     @media (max-width: 600px) {
       .observe-locator { padding: 20px 16px; }
       .observe-locator__actions { display: grid; grid-template-columns: 1fr; }
@@ -49,7 +50,10 @@
       </div>
     </details>
     <p class="observe-locator__hint" id="observeLocatorHint" hidden>也可以在 Google 地圖選出發地。</p>
-    <a class="observe-locator__other" id="observeLocatorOther" href="/visit/" data-observe-auto-track="0">選擇其他店點</a>
+    <div class="observe-locator__links">
+      <a id="observeLocatorDetails" data-observe-auto-track="0" hidden></a>
+      <a id="observeLocatorOther" href="/visit/" data-observe-auto-track="0">選擇其他店點</a>
+    </div>
   </div>
 
   <script>
@@ -87,6 +91,11 @@
       otherUrl.hash = '';
       otherLink.href = otherUrl.pathname + otherUrl.search;
       if (!store) return;
+
+      const detailsLink = root.querySelector('#observeLocatorDetails');
+      detailsLink.href = '/' + store.id + '/' + otherUrl.search;
+      detailsLink.textContent = store.id === 'east' ? '東區工作室完整資訊' : '南區店完整資訊與門口照片';
+      detailsLink.hidden = false;
 
       const lineLink = root.querySelector('#observeLocatorLineCta');
       const mapLink = root.querySelector('#observeLocatorPrimaryMap');

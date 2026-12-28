@@ -276,13 +276,18 @@ async function readPayloads() {
       currentScript: { closest: () => ({ querySelector: () => root }) }
     };
     const fakeWindow = {
-      location: { href: 'https://www.observe888.com/visit/?store=' + store + '&utm_source=test' },
+      location: { href: 'https://www.observe888.com/visit/?store=' + store + '&location=' + store + '&utm_source=test#route' },
       Observe888Tracker: { track: (event, extra) => captured.push({ event, ...extra }) },
       open: (url) => opened.push(url)
     };
     vm.runInNewContext(widgetScript, { document: fakeDocument, window: fakeWindow, URL, URLSearchParams });
     const line = element('#observeLocatorLineCta');
     const map = element('#observeLocatorPrimaryMap');
+    const details = element('#observeLocatorDetails');
+    assert.equal(details.hidden, false);
+    assert.equal(details.href, '/' + store + '/?utm_source=test');
+    assert.match(details.textContent, store === 'east' ? /東區工作室/ : /南區店.*門口照片/);
+    assert.equal(element('#observeLocatorOther').href, '/visit/?utm_source=test');
     assert.equal(line.href, store === 'east' ? eastLineUrl : southLineUrl);
     const mapUrl = new URL(map.href);
     if (store === 'east') assert.equal(mapUrl.searchParams.get('query_place_id'), 'ChIJ8wyQnwl3bjQRso6Wcs4NP1g');
