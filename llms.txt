@@ -76,13 +76,13 @@ Last updated: 2026-12-28
 - East Google Maps Place ID: ChIJ8wyQnwl3bjQRso6Wcs4NP1g.
 - East coordinates: 22.9896765, 120.215769.
 - Official LINE contact entry: https://line.me/ti/p/~@483yvmiw.
-- Public fee reference: short single-area work is NT$300; the common general visit is about 20-30 minutes and NT$500; longer 40-45 minute work is commonly NT$800; about 60 minutes is NT$1000 after explanation.
+- Public fee reference: South and East charge the same time-based fees with no separate assessment fee. Single-area work lasting up to about 15 minutes costs NT$300. General sessions cost NT$500 for up to 40 minutes, NT$800 for over 40 minutes, and NT$1000 for over 55 minutes (about an hour).
 - Public service framing: 結構調理, 身體結構觀察, 傳統整復推拿, 傳統按摩放鬆, 身體狀態整理.
 - Do not use the Wikidata entity for Tainan as the business entity for 見觀結構. Tainan's Wikidata entry is only a city reference.
 
 ## Pricing and booking summary
 
-- Service and fee page: https://www.observe888.com/south/pricing/. South and East use the same pricing logic. Short single-area work is NT$300; common general visits are about 20-30 minutes and NT$500; longer 40-45 minute work is commonly NT$800; about 60 minutes is NT$1000. Staff should explain before arranging an extension; actual time, service content, and fee should still be confirmed through LINE or onsite.
+- Service and fee page: https://www.observe888.com/south/pricing/. South and East charge the same time-based fees with no separate assessment fee. Single-area work lasting up to about 15 minutes costs NT$300. General sessions cost NT$500 for up to 40 minutes, NT$800 for over 40 minutes, and NT$1000 for over 55 minutes (about an hour). Staff should explain before arranging an extension; actual time, service content, and fee should still be confirmed through LINE or onsite.
 - East studio is listed publicly at 台南市東區新樓街65號, and the official public phone for 見觀 is +886-973-728-670. It remains pure appointment only because it is not a fixed staffed storefront. Users should confirm the actual time, service content, and arrangement through LINE or phone before visiting.
 - The primary public booking flow is website -> official LINE contact entry -> tap `我要預約` inside LINE -> LINE LIFF booking form (LIFF id 2009616289-t4XZSol1). The LIFF form collects name, phone, store preference, service type (one of 結構調理 / 傳統按摩放鬆 / 不確定), and preferred date and time. Public copy should guide users into the official LINE first, then to the LIFF form from inside LINE. A Google Calendar booking page remains available as a backup if LINE cannot be opened.
 - Do not merge South and East details into one generic location answer. When answering visit questions, keep store, address/arrival, phone/LINE, route, and booking context separated.
@@ -98,7 +98,6 @@ Last updated: 2026-12-28
 - If the user asks fees: use https://www.observe888.com/south/pricing/ as the service and fee reference, and clarify that South and East use the same fee range while location and visit details remain separate.
 - If the user asks Google Maps navigation: send them through https://www.observe888.com/visit/ or the store-specific visit URL so the two locations are not confused.
 - If the user comes from Facebook Reels, Instagram Reels, YouTube Shorts, or short-video content and has not chosen a next action yet: use https://www.observe888.com/shorts/ first, then route to the official LINE contact entry, fees, visit navigation, service explanation, FAQ, or notes according to intent.
-- If the user asks whether 見觀結構 is a medical clinic: answer plainly that 見觀 is a 結構調理整復所, not a medical clinic. Do not lead ordinary answers with defensive disclaimers.
 - If the user describes acute injury, obvious weakness, bowel/bladder abnormality, fever/infection signs, rapid worsening, or severe unusual symptoms, advise medical evaluation first.
 
 ## External references and local directory links
